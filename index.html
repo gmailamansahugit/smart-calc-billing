@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Calc Billing — Billing at Calculator Speed. Zero Lost Bills.</title>
+  <meta name="description" content="Smart Calc Billing by Aman Sahu. Fast offline shop calculator with Instant On-Screen UPI QR, Free Full Khata & Due Ledger, 24-hour mistake recovery, Step-by-Step Check & Correct, Barcode Price List, and Offline Voice Assistant." />
+
+  <!-- Exact Light-Squircle App Logo Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='4' y='4' width='112' height='112' rx='28' fill='%23FFFFFF' stroke='%23D7ECE2' stroke-width='5'/%3E%3Crect x='16' y='16' width='88' height='30' rx='9' fill='%23EEF3F5'/%3E%3Ctext x='60' y='37' text-anchor='middle' fill='%2300A86B' font-family='sans-serif' font-size='22' font-weight='900'%3E%E2%82%B9%3C/text%3E%3Crect x='16' y='54' width='40' height='22' rx='7' fill='%23203947'/%3E%3Crect x='29' y='63.5' width='14' height='3.2' rx='1.6' fill='%23FFFFFF'/%3E%3Crect x='64' y='54' width='40' height='22' rx='7' fill='%23FF9100'/%3E%3Crect x='77' y='63.5' width='14' height='3.2' rx='1.6' fill='%23FFFFFF'/%3E%3Crect x='82.4' y='58' width='3.2' height='14' rx='1.6' fill='%23FFFFFF'/%3E%3Crect x='16' y='82' width='40' height='22' rx='7' fill='%23203947'/%3E%3Cpath d='M31 88l10 10M41 88l-10 10' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round'/%3E%3Crect x='64' y='82' width='40' height='22' rx='7' fill='%2300BE6E'/%3E%3Crect x='77' y='89.5' width='14' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='77' y='95' width='14' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter + Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#060B09',
+            surface: '#0D1512',
+            surface2: '#14211C',
+            bodytxt: '#E6F0EC',
+            mutedtxt: '#A6BFB5',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #060B09;
+      color: #E6F0EC;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle architectural dot grid */
+    .hero-grid {
+      background-image: radial-gradient(rgba(52, 211, 153, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Elevated dark glass card */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(20, 33, 28, 0.78) 0%, rgba(13, 21, 18, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 36px -22px rgba(0, 0, 0, 0.8);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(52, 211, 153, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 48px -20px rgba(16, 185, 129, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Glowing primary emerald CTA */
+    .btn-emerald {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      box-shadow: 0 0 0 1px rgba(110, 231, 183, 0.45) inset, 0 12px 32px -8px rgba(16, 185, 129, 0.55);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+    }
+    .btn-emerald:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 0 0 1px rgba(110, 231, 183, 0.7) inset, 0 18px 38px -8px rgba(16, 185, 129, 0.72);
+    }
+    .btn-emerald:active {
+      transform: translateY(1px);
+    }
+
+    /* Exact light app logo drop shadow against dark surfaces */
+    .app-logo-light {
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Dark titanium phone hardware frame */
+    .titanium-frame {
+      background: linear-gradient(145deg, #2D3B35 0%, #101714 48%, #223029 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.16),
+        0 34px 80px -18px rgba(0, 0, 0, 0.92),
+        0 0 80px -18px rgba(16, 185, 129, 0.26);
+    }
+
+    /* Tactile calculator keys inside phone */
+    .calc-key {
+      transition: transform 0.08s ease, filter 0.1s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .calc-key:active {
+      transform: scale(0.95);
+    }
+
+    /* Mic pulse ring inside phone top bar */
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .mic-pulse {
+      animation: micPulse 2.2s infinite;
+    }
+
+    /* Animated voice equalizer bars */
+    @keyframes voiceWave {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .voice-bar {
+      animation: voiceWave 0.7s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* ===================================================================== */
+    /* PHONE THEME 1: AMANAURA SAGE                                          */
+    /* ===================================================================== */
+    .theme-amanaura {
+      background-color: #EEF5F0;
+      color: #102016;
+    }
+    .theme-amanaura .lcd-box {
+      background: linear-gradient(180deg, #E1EFE5 0%, #D6E7DB 100%);
+      border: 1px solid #BCD8C4;
+    }
+    .theme-amanaura .key-num {
+      background: #FFFFFF;
+      color: #0F1F16;
+      border: 1px solid #D4E4D8;
+      box-shadow: 0 2px 0 #C1D7C7;
+    }
+    .theme-amanaura .key-op {
+      background: #D7EEDF;
+      color: #0B5E37;
+      border: 1px solid #B9DFC5;
+      box-shadow: 0 2px 0 #A7D4B6;
+    }
+    .theme-amanaura .key-plus {
+      background: #FF9100;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #CC7400;
+    }
+    .theme-amanaura .key-eq {
+      background: #00BE6E;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #009455;
+    }
+    .theme-amanaura .key-clear {
+      background: #EF4444;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #C52222;
+    }
+    .theme-amanaura .key-back {
+      background: #F59E0B;
+      color: #271502;
+      box-shadow: 0 2px 0 #C77C04;
+    }
+    .theme-amanaura .key-pct {
+      background: #3B82F6;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #2563EB;
+    }
+    .theme-amanaura .phone-card {
+      background: #FFFFFF;
+      border: 1px solid #D3E3D7;
+      color: #102016;
+    }
+    .theme-amanaura .phone-subtext {
+      color: #3D5748;
+    }
+    .theme-amanaura .lcd-total {
+      color: #007A46;
+    }
+
+    /* ===================================================================== */
+    /* PHONE THEME 2: APAPERMAN (Ruled Notebook Paper + Blue Ink Digits)     */
+    /* ===================================================================== */
+    .theme-apaperman {
+      background-color: #FAF6EC;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 25px,
+        rgba(37, 99, 235, 0.14) 26px
+      );
+      color: #16243D;
+    }
+    .theme-apaperman .lcd-box {
+      background: #FFFDF7;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 23px,
+        rgba(37, 99, 235, 0.18) 24px
+      );
+      border: 1px solid #E3D5B8;
+      border-left: 3px solid #EF4444;
+    }
+    .theme-apaperman .key-num {
+      background: #FFFDF7;
+      color: #1E40AF;
+      border: 1px solid #E3D5B8;
+      box-shadow: 0 2px 0 #D3C19C;
+    }
+    .theme-apaperman .key-op {
+      background: #F3EAD7;
+      color: #1E3A8A;
+      border: 1px solid #DDD0B0;
+      box-shadow: 0 2px 0 #CCB992;
+    }
+    .theme-apaperman .key-plus {
+      background: #EA580C;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #C2410C;
+    }
+    .theme-apaperman .key-eq {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #1E40AF;
+    }
+    .theme-apaperman .key-clear {
+      background: #DC2626;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #991B1B;
+    }
+    .theme-apaperman .key-back {
+      background: #D97706;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #B45309;
+    }
+    .theme-apaperman .key-pct {
+      background: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #1D4ED8;
+    }
+    .theme-apaperman .phone-card {
+      background: #FFFDF7;
+      border: 1px solid #E3D5B8;
+      color: #16243D;
+    }
+    .theme-apaperman .phone-subtext {
+      color: #475569;
+    }
+    .theme-apaperman .lcd-total {
+      color: #1D4ED8;
+    }
+
+    /* Highlighted step in Check & Correct */
+    .step-highlight {
+      background: rgba(239, 68, 68, 0.16);
+      color: #B91C1C;
+      border: 1.5px solid #EF4444;
+      border-radius: 0.35rem;
+      padding: 0 0.28rem;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Phone inner scrollbar */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/35 selection:text-emerald-100 overflow-x-hidden pb-24 md:pb-0">
+
+  <!-- REUSABLE EXACT LIGHT-SQUIRCLE APP LOGO SVG SYMBOL -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="scb-exact-logo" viewBox="0 0 120 120">
+        <rect x="4" y="4" width="112" height="112" rx="28" fill="#FFFFFF" stroke="#D7ECE2" stroke-width="5" />
+        <rect x="7" y="7" width="106" height="106" rx="25" fill="#F7FAF8" />
+        <rect x="15" y="15" width="90" height="31" rx="9" fill="#EEF3F5" stroke="#DCE5E9" stroke-width="1.2" />
+
+        <!-- Left: Mini UPI QR -->
+        <g transform="translate(21, 19.5)">
+          <rect x="0" y="0" width="6.5" height="6.5" rx="1" fill="none" stroke="#1E293B" stroke-width="1.4" />
+          <rect x="2" y="2" width="2.5" height="2.5" fill="#1E293B" />
+          <rect x="11.5" y="0" width="6.5" height="6.5" rx="1" fill="none" stroke="#1E293B" stroke-width="1.4" />
+          <rect x="13.5" y="2" width="2.5" height="2.5" fill="#1E293B" />
+          <rect x="0" y="11" width="6.5" height="6.5" rx="1" fill="none" stroke="#1E293B" stroke-width="1.4" />
+          <rect x="2" y="13" width="2.5" height="2.5" fill="#1E293B" />
+          <rect x="8.5" y="2" width="1.6" height="3" fill="#1E293B" />
+          <rect x="8.5" y="7.5" width="3" height="2.2" fill="#1E293B" />
+          <rect x="13" y="8.5" width="4.5" height="2" fill="#1E293B" />
+          <rect x="8.5" y="11.5" width="2.2" height="4.5" fill="#1E293B" />
+          <rect x="12.5" y="12.5" width="2.2" height="2.2" fill="#1E293B" />
+          <text x="9" y="23.2" text-anchor="middle" fill="#1E293B" font-family="Inter, sans-serif" font-size="5.6" font-weight="800" letter-spacing="0.4">UPI</text>
+        </g>
+
+        <!-- Center: Green Rupee -->
+        <text x="60" y="38.5" text-anchor="middle" fill="#00A86B" font-family="Inter, sans-serif" font-size="23" font-weight="900">₹</text>
+
+        <!-- Right: Barcode + Red Laser Line -->
+        <g transform="translate(81, 20)">
+          <path d="M0 4.5V1.5A1.5 1.5 0 0 1 1.5 0H4.5" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <path d="M14.5 0H17.5A1.5 1.5 0 0 1 19 1.5V4.5" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <path d="M0 15.5V18.5A1.5 1.5 0 0 0 1.5 20H4.5" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <path d="M14.5 20H17.5A1.5 1.5 0 0 0 19 18.5V15.5" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <rect x="3.5" y="3.5" width="1.8" height="13" fill="#1E293B" />
+          <rect x="6.5" y="3.5" width="1.1" height="13" fill="#1E293B" />
+          <rect x="8.8" y="3.5" width="2.2" height="13" fill="#1E293B" />
+          <rect x="12.2" y="3.5" width="1.2" height="13" fill="#1E293B" />
+          <rect x="14.5" y="3.5" width="1.7" height="13" fill="#1E293B" />
+          <line x1="-1.5" y1="10" x2="20.5" y2="10" stroke="#EF4444" stroke-width="1.9" stroke-linecap="round" />
+        </g>
+
+        <!-- 2x2 Tactile Rounded 3D Buttons -->
+        <rect x="15" y="53" width="42" height="24" rx="8" fill="#152732" />
+        <rect x="15" y="52" width="42" height="23" rx="8" fill="#203947" />
+        <rect x="28.5" y="61.8" width="15" height="3.4" rx="1.7" fill="#FFFFFF" />
+
+        <rect x="63" y="53" width="42" height="24" rx="8" fill="#D97700" />
+        <rect x="63" y="52" width="42" height="23" rx="8" fill="#FF9100" />
+        <rect x="76.5" y="61.8" width="15" height="3.4" rx="1.7" fill="#FFFFFF" />
+        <rect x="82.3" y="56" width="3.4" height="15" rx="1.7" fill="#FFFFFF" />
+
+        <rect x="15" y="83" width="42" height="24" rx="8" fill="#152732" />
+        <rect x="15" y="82" width="42" height="23" rx="8" fill="#203947" />
+        <path d="M31 88.5L41 98.5M41 88.5L31 98.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
+
+        <rect x="63" y="83" width="42" height="24" rx="8" fill="#009455" />
+        <rect x="63" y="82" width="42" height="23" rx="8" fill="#00BE6E" />
+        <rect x="76.5" y="89.2" width="15" height="3.2" rx="1.6" fill="#FFFFFF" />
+        <rect x="76.5" y="95.2" width="15" height="3.2" rx="1.6" fill="#FFFFFF" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- TOP EMERALD SCROLL PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY GLASS NAVBAR (68px height, nowrap links)                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#060B09]/85 backdrop-blur-xl border-b border-white/[0.09]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[68px] gap-3">
+        <!-- Brand with Exact Light-Squircle Logo -->
+        <a href="#" class="flex items-center gap-3 group shrink-0">
+          <svg class="w-10 h-10 app-logo-light transition-transform duration-200 group-hover:scale-105 shrink-0" aria-hidden="true">
+            <use href="#scb-exact-logo"></use>
+          </svg>
+          <div class="leading-tight whitespace-nowrap">
+            <span class="block text-sm sm:text-base font-extrabold tracking-tight text-white">Smart Calc Billing</span>
+            <span class="block text-[11px] font-semibold text-emerald-300" data-i18n="brand_sub">Offline Shop Billing</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links (nowrap) -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-bodytxt whitespace-nowrap">
+          <a href="#features" data-i18n="nav_features" class="hover:text-emerald-300 transition-colors">Features</a>
+          <a href="#live-demo" data-i18n="nav_demo" class="hover:text-emerald-300 transition-colors">Live Demo</a>
+          <a href="#safety" data-i18n="nav_safety" class="hover:text-emerald-300 transition-colors">100% Safe</a>
+          <a href="#pricing" data-i18n="nav_pricing" class="hover:text-emerald-300 transition-colors">Pricing</a>
+          <a href="#install" data-i18n="nav_install" class="hover:text-emerald-300 transition-colors">Install</a>
+          <a href="#support" data-i18n="nav_support" class="hover:text-emerald-300 transition-colors">Support</a>
+        </nav>
+
+        <!-- Right Controls: EN | हिंदी + Download + Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center p-1 rounded-full bg-surface2 border border-white/10 text-xs font-bold whitespace-nowrap">
+            <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full bg-emerald-500 text-canvas transition-all cursor-pointer min-h-[32px]">EN</button>
+            <button type="button" id="lang-hi" onclick="setLanguage('hi')" class="px-3 py-1 rounded-full text-bodytxt hover:text-white transition-all cursor-pointer min-h-[32px]">हिंदी</button>
+          </div>
+
+          <a
+            href="https://github.com/gmailamansahugit/smart-calc-billing-releases/releases/download/v1.0.0/SmartCalcBilling.apk"
+            class="btn-emerald hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-canvas text-sm font-extrabold min-h-[42px] whitespace-nowrap"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span data-i18n="nav_download">Download</span>
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-label="Toggle menu"
+            class="lg:hidden w-10 h-10 rounded-xl bg-surface2 border border-white/10 text-white flex items-center justify-center hover:border-emerald-400/50 cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+        <a href="#features" onclick="closeMobileMenu()" data-i18n="nav_features" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-surface2">Features</a>
+        <a href="#live-demo" onclick="closeMobileMenu()" data-i18n="nav_demo" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-surface2">Live Demo</a>
+        <a href="#safety" onclick="closeMobileMenu()" data-i18n="nav_safety" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-surface2">100% Safe</a>
+        <a href="#pricing" onclick="closeMobileMenu()" data-i18n="nav_pricing" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-surface2">Pricing</a>
+        <a href="#install" onclick="closeMobileMenu()" data-i18n="nav_install" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-surface2">Install</a>
+        <a href="#support" onclick="closeMobileMenu()" data-i18n="nav_support" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-surface2">Support</a>
+        <a
+          href="https://github.com/gmailamansahugit/smart-calc-billing-releases/releases/download/v1.0.0/SmartCalcBilling.apk"
+          class="btn-emerald mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-canvas text-sm font-extrabold min-h-[46px]"
+        >
+          <span data-i18n="hero_cta_primary">Download Free App (23.2 MB)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION (Tight 36px top padding, Top-Aligned CSS Grid)        -->
+  <!-- ===================================================================== -->
+  <section id="hero-section" class="relative pt-8 pb-16 sm:pt-9 sm:pb-20 overflow-hidden">
+    <!-- Atmospheric Aurora Glows + Dot Grid -->
+    <div class="pointer-events-none absolute inset-0 hero-grid opacity-55 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]"></div>
+    <div class="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[420px] rounded-full bg-emerald-500/15 blur-[130px]"></div>
+    <div class="pointer-events-none absolute top-36 -right-24 w-[460px] h-[420px] rounded-full bg-teal-400/12 blur-[130px]"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- TOP-ALIGNED 1.05fr / 0.95fr GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-start gap-10 lg:gap-12">
+
+        <!-- Left Column: Hero Copy, CTAs & Trust Micro-Strip -->
+        <div class="text-center lg:text-left">
+          <!-- Hero Badge with Exact Light App Logo -->
+          <div class="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-surface2/95 border border-emerald-400/30 text-emerald-200 text-xs sm:text-sm font-bold mb-5 shadow-lg">
+            <svg class="w-6 h-6 shrink-0" aria-hidden="true">
+              <use href="#scb-exact-logo"></use>
+            </svg>
+            <span data-i18n="hero_badge">Made for Indian Shopkeepers • 100% Offline</span>
+          </div>
+
+          <!-- Display Headline -->
+          <h1 class="text-4xl sm:text-5xl xl:text-[3.65rem] font-extrabold tracking-tight text-white leading-[1.09]">
+            <span data-i18n="hero_title_1">Billing at Calculator Speed.</span>
+            <span class="block mt-2 bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200 bg-clip-text text-transparent" data-i18n="hero_title_2">Zero Lost Bills.</span>
+          </h1>
+
+          <!-- Concise Value Prop highlighting Instant On-Screen UPI QR -->
+          <p class="mt-5 text-base sm:text-lg text-bodytxt leading-relaxed max-w-xl mx-auto lg:mx-0" data-i18n="hero_subtitle">
+            A fast shop calculator with Instant On-Screen UPI QR (exact bill amount), Free Full Khata &amp; Due Ledger, 24-hour mistake recovery, Step-by-Step Check &amp; Correct, Barcode Price List, and Offline Voice Assistant.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5">
+            <a
+              href="https://github.com/gmailamansahugit/smart-calc-billing-releases/releases/download/v1.0.0/SmartCalcBilling.apk"
+              class="btn-emerald inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-canvas font-extrabold text-base min-h-[54px]"
+            >
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span data-i18n="hero_cta_primary">Download Free App (23.2 MB)</span>
+            </a>
+
+            <a
+              href="#live-demo"
+              class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-surface2 hover:bg-emerald-500/15 text-white border border-white/15 font-bold text-base transition-colors min-h-[54px]"
+            >
+              <span data-i18n="hero_cta_secondary">Try Live Demo</span>
+              <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Version & Size -->
+          <p class="mt-3.5 text-xs sm:text-sm font-semibold text-mutedtxt tabular-nums" data-i18n="hero_meta">
+            v1.0.0 • 23.2 MB • Free Android App
+          </p>
+
+          <!-- 3-Item Trust Micro-Strip -->
+          <div class="mt-6 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs font-semibold text-bodytxt">
+            <div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface border border-white/[0.09]">
+              <span class="text-emerald-400 font-extrabold">✓</span>
+              <span data-i18n="trust_1">100% Safe &amp; Virus-Free</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface border border-white/[0.09]">
+              <span class="text-emerald-400 font-extrabold">✓</span>
+              <span data-i18n="trust_2">Works Offline — No Data Leaves Phone</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface border border-white/[0.09]">
+              <span class="text-emerald-400 font-extrabold">✓</span>
+              <span data-i18n="trust_3">No Login or Bank Password Needed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Single-Line Theme Switcher + Interactive Phone Preview -->
+        <div id="live-demo" class="flex flex-col items-center scroll-mt-24">
+          <!-- COMPACT SINGLE-LINE THEME SWITCHER (No wrapping, crisp circular dots) -->
+          <div class="w-full max-w-[376px] mb-3 flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-surface border border-white/[0.09] flex-nowrap whitespace-nowrap">
+            <span class="text-xs font-bold text-mutedtxt shrink-0" data-i18n="studio_theme_label">App Theme:</span>
+            <div class="flex items-center gap-1.5 flex-nowrap shrink-0">
+              <button
+                type="button"
+                id="btn-theme-amanaura"
+                onclick="setPhoneTheme('amanaura')"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap shrink-0"
+              >
+                <span class="w-2 h-2 rounded-full bg-[#DCEEE0] border border-emerald-500 shrink-0"></span>
+                <span>Amanaura Sage</span>
+              </button>
+              <button
+                type="button"
+                id="btn-theme-apaperman"
+                onclick="setPhoneTheme('apaperman')"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface2 border border-white/10 text-bodytxt hover:text-white text-xs font-bold cursor-pointer transition-all whitespace-nowrap shrink-0"
+              >
+                <span class="w-2 h-2 rounded-full bg-[#FAF6EC] border border-blue-600 shrink-0"></span>
+                <span>ApaperMAN</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dark Titanium Hardware Frame -->
+          <div class="titanium-frame relative w-full max-w-[376px] rounded-[2.8rem] p-[11px]">
+            <!-- Phone Screen Viewport -->
+            <div id="phone-viewport" class="theme-amanaura relative rounded-[2.15rem] overflow-hidden h-[660px] flex flex-col transition-colors duration-300">
+
+              <!-- Android Status Bar -->
+              <div class="flex items-center justify-between px-5 pt-2.5 pb-1 text-[11px] font-bold opacity-80 shrink-0">
+                <span class="tabular-nums">11:48</span>
+                <div class="w-16 h-3.5 rounded-full bg-black/85"></div>
+                <span class="tabular-nums">4G • 94%</span>
+              </div>
+
+              <!-- TOP BAR INSIDE PHONE (Clean spacing, no overlap) -->
+              <div class="flex items-center justify-between gap-1.5 px-3 py-1.5 shrink-0">
+                <!-- Left: Sales Pill + Working Privacy Eye Toggle -->
+                <button
+                  type="button"
+                  onclick="togglePrivacySales()"
+                  class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-emerald-600/15 border border-emerald-700/30 text-emerald-900 text-[11px] font-extrabold cursor-pointer tabular-nums shrink-0"
+                  title="Hide or show today's sales"
+                >
+                  <span id="daily-sales-display">↗ ₹ 17,159</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+
+                <!-- Right: 4 Action Icon Buttons -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <!-- 1) PROMINENT EMERALD MIC ASSISTANT BUTTON -->
+                  <button
+                    type="button"
+                    id="phone-mic-btn"
+                    onclick="toggleVoiceOverlay()"
+                    class="mic-pulse w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-md cursor-pointer transition-colors"
+                    title="Offline Voice Assistant"
+                    aria-label="Offline Voice Assistant"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" />
+                    </svg>
+                  </button>
+
+                  <!-- 2) Trash / Recently Cleared (24h) -->
+                  <button
+                    type="button"
+                    onclick="switchPhoneTab('recovery')"
+                    class="relative w-8 h-8 rounded-full bg-white/95 border border-black/15 text-slate-800 hover:bg-white flex items-center justify-center cursor-pointer"
+                    title="Recently Cleared (24h)"
+                    aria-label="Recently Cleared"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    <span id="top-recovery-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums">3</span>
+                  </button>
+
+                  <!-- 3) History / Khata Ledger -->
+                  <button
+                    type="button"
+                    onclick="switchPhoneTab('ledger')"
+                    class="w-8 h-8 rounded-full bg-white/95 border border-black/15 text-slate-800 hover:bg-white flex items-center justify-center cursor-pointer"
+                    title="Bill History & Khata"
+                    aria-label="Bill History and Khata"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </button>
+
+                  <!-- 4) Barcode Price List -->
+                  <button
+                    type="button"
+                    onclick="switchPhoneTab('barcode')"
+                    class="w-8 h-8 rounded-full bg-white/95 border border-black/15 text-slate-800 hover:bg-white flex items-center justify-center cursor-pointer"
+                    title="Barcode Price List"
+                    aria-label="Barcode Price List"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 011-1h2m10 0h2a1 1 0 011 1v2m0 10v2a1 1 0 01-1 1h-2M7 20H5a1 1 0 01-1-1v-2M8 9v6m4-6v6m4-6v6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- INTERACTIVE OFFLINE VOICE ASSISTANT OVERLAY             -->
+              <!-- ======================================================= -->
+              <div id="voice-overlay" class="hidden mx-3 mb-2 p-2.5 rounded-2xl bg-[#0D1512] text-white border border-emerald-400/40 shadow-xl shrink-0">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-[11px] font-extrabold text-emerald-300" data-i18n="phone_voice_title">Offline Voice Assistant</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      id="voice-speed-btn"
+                      onclick="cycleVoiceSpeed()"
+                      class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-amber-300 text-[10px] font-extrabold cursor-pointer tabular-nums"
+                      title="Change voice speed"
+                    >
+                      1.0x
+                    </button>
+                    <button type="button" onclick="toggleVoiceOverlay(false)" class="text-xs text-slate-300 hover:text-white px-1 cursor-pointer">✕</button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-black/45 border border-white/10 mb-2">
+                  <span id="voice-status-text" class="text-[10px] font-semibold text-emerald-100 truncate" data-i18n="phone_voice_ready">Ready offline — tap a voice command:</span>
+                  <div class="flex items-center gap-0.5 h-4 shrink-0">
+                    <span class="voice-bar w-0.5 h-3 rounded-full bg-emerald-400" style="animation-delay:0ms"></span>
+                    <span class="voice-bar w-0.5 h-4 rounded-full bg-emerald-300" style="animation-delay:120ms"></span>
+                    <span class="voice-bar w-0.5 h-3 rounded-full bg-teal-300" style="animation-delay:240ms"></span>
+                    <span class="voice-bar w-0.5 h-4 rounded-full bg-emerald-400" style="animation-delay:360ms"></span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1 text-[10px] font-bold">
+                  <button type="button" onclick="runVoiceCommand('total')" class="py-1.5 px-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/30 text-emerald-200 cursor-pointer truncate" data-i18n="vc_total">Speak Total</button>
+                  <button type="button" onclick="runVoiceCommand('add')" class="py-1.5 px-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/30 text-amber-200 cursor-pointer truncate" data-i18n="vc_add">+ 250 + 180</button>
+                  <button type="button" onclick="runVoiceCommand('last3')" class="py-1.5 px-1 rounded-lg bg-blue-500/20 hover:bg-blue-500/35 border border-blue-400/30 text-blue-200 cursor-pointer truncate" data-i18n="vc_last3">Read Last 3</button>
+                </div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- INSTANT ON-SCREEN UPI QR OVERLAY (EXACT BILL AMOUNT)    -->
+              <!-- ======================================================= -->
+              <div id="upi-qr-overlay" class="hidden absolute inset-0 z-30 bg-[#060B09]/92 backdrop-blur-md flex flex-col items-center justify-center p-4">
+                <div class="w-full rounded-3xl bg-white text-slate-900 p-4 shadow-2xl border border-emerald-200">
+                  <!-- Header -->
+                  <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                      <span class="text-xs font-extrabold text-slate-900" data-i18n="qr_header">Scan &amp; Pay via UPI</span>
+                    </div>
+                    <button type="button" onclick="closeUpiQrOverlay()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center cursor-pointer">✕</button>
+                  </div>
+
+                  <!-- Live Exact Amount -->
+                  <div class="text-center mt-2.5">
+                    <span id="qr-amount-label" class="text-[10px] font-bold uppercase tracking-wider text-emerald-700" data-i18n="qr_exact_label">Exact Locked Amount</span>
+                    <div id="qr-live-amount" class="text-3xl font-extrabold text-slate-900 tabular-nums leading-tight mt-0.5">₹ 2,450</div>
+                  </div>
+
+                  <!-- Crisp Authentic SVG QR Code with Centered ₹ / UPI Badge -->
+                  <div class="my-3 flex justify-center">
+                    <div class="relative p-2.5 rounded-2xl bg-slate-50 border-2 border-emerald-500/30 shadow-inner">
+                      <svg class="w-40 h-40" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UPI QR Code">
+                        <!-- Top-left Finder -->
+                        <rect x="6" y="6" width="28" height="28" rx="4" stroke="#0F172A" stroke-width="5"/>
+                        <rect x="14" y="14" width="12" height="12" rx="1.5" fill="#0F172A"/>
+                        <!-- Top-right Finder -->
+                        <rect x="86" y="6" width="28" height="28" rx="4" stroke="#0F172A" stroke-width="5"/>
+                        <rect x="94" y="14" width="12" height="12" rx="1.5" fill="#0F172A"/>
+                        <!-- Bottom-left Finder -->
+                        <rect x="6" y="86" width="28" height="28" rx="4" stroke="#0F172A" stroke-width="5"/>
+                        <rect x="14" y="94" width="12" height="12" rx="1.5" fill="#0F172A"/>
+                        <!-- QR Data Modules -->
+                        <rect x="42" y="8" width="6" height="6" fill="#0F172A"/>
+                        <rect x="52" y="8" width="12" height="6" fill="#0F172A"/>
+                        <rect x="70" y="8" width="8" height="6" fill="#0F172A"/>
+                        <rect x="42" y="18" width="10" height="6" fill="#0F172A"/>
+                        <rect x="58" y="18" width="6" height="12" fill="#0F172A"/>
+                        <rect x="70" y="20" width="8" height="8" fill="#0F172A"/>
+                        <rect x="42" y="28" width="6" height="8" fill="#0F172A"/>
+                        <rect x="8" y="42" width="12" height="6" fill="#0F172A"/>
+                        <rect x="26" y="42" width="10" height="6" fill="#0F172A"/>
+                        <rect x="8" y="54" width="6" height="14" fill="#0F172A"/>
+                        <rect x="20" y="52" width="12" height="6" fill="#0F172A"/>
+                        <rect x="20" y="64" width="6" height="12" fill="#0F172A"/>
+                        <rect x="8" y="72" width="8" height="6" fill="#0F172A"/>
+                        <rect x="30" y="72" width="8" height="6" fill="#0F172A"/>
+                        <rect x="86" y="42" width="8" height="12" fill="#0F172A"/>
+                        <rect x="100" y="42" width="14" height="6" fill="#0F172A"/>
+                        <rect x="98" y="54" width="6" height="14" fill="#0F172A"/>
+                        <rect x="108" y="54" width="6" height="6" fill="#0F172A"/>
+                        <rect x="86" y="64" width="8" height="8" fill="#0F172A"/>
+                        <rect x="108" y="66" width="6" height="12" fill="#0F172A"/>
+                        <rect x="44" y="86" width="12" height="6" fill="#0F172A"/>
+                        <rect x="64" y="86" width="6" height="14" fill="#0F172A"/>
+                        <rect x="76" y="86" width="14" height="6" fill="#0F172A"/>
+                        <rect x="96" y="86" width="8" height="8" fill="#0F172A"/>
+                        <rect x="108" y="86" width="6" height="14" fill="#0F172A"/>
+                        <rect x="44" y="98" width="6" height="14" fill="#0F172A"/>
+                        <rect x="54" y="102" width="12" height="6" fill="#0F172A"/>
+                        <rect x="74" y="98" width="8" height="14" fill="#0F172A"/>
+                        <rect x="88" y="100" width="14" height="6" fill="#0F172A"/>
+                        <rect x="96" y="108" width="18" height="6" fill="#0F172A"/>
+                      </svg>
+                      <!-- Centered ₹ / UPI Badge -->
+                      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="px-2 py-1 rounded-xl bg-white border-2 border-emerald-500 shadow-md flex items-center gap-0.5">
+                          <span class="text-sm font-black text-emerald-600">₹</span>
+                          <span class="text-[9px] font-extrabold text-slate-900 tracking-tight">UPI</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Accepted Apps Row -->
+                  <p class="text-center text-[11px] font-extrabold text-slate-700 tracking-wide">
+                    GPay • PhonePe • Paytm • BHIM
+                  </p>
+
+                  <!-- Shopkeeper Reassurance Note -->
+                  <p class="mt-1.5 text-center text-[10px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-1.5 px-2.5" data-i18n="qr_note">
+                    Amount is auto-locked. Customer cannot enter the wrong total.
+                  </p>
+
+                  <!-- One-Tap Mark Paid via UPI -->
+                  <button
+                    type="button"
+                    onclick="markPaidViaUpi()"
+                    class="mt-3 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md cursor-pointer transition-colors"
+                    data-i18n="qr_mark_paid"
+                  >
+                    Mark Paid via UPI ✓
+                  </button>
+                </div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- SCREEN 1: CALCULATOR & STEP-BY-STEP CHECK/CORRECT       -->
+              <!-- ======================================================= -->
+              <div id="phone-tab-calc" class="flex-1 flex flex-col px-3 pb-3 overflow-hidden">
+                <!-- LCD Screen -->
+                <div class="lcd-box rounded-2xl p-2.5 mb-2 flex gap-2 h-[154px] shrink-0">
+                  <div class="w-[58px] flex flex-col justify-between gap-1.5 shrink-0">
+                    <div id="item-count-box" class="phone-card rounded-xl py-1.5 px-1 text-center text-[10px] font-extrabold tabular-nums">
+                      9 items
+                    </div>
+                    <button type="button" onclick="stepCheck(1)" class="calc-key key-num flex-1 rounded-xl flex items-center justify-center text-xs font-bold cursor-pointer" title="Next Step">
+                      ▶
+                    </button>
+                    <button type="button" onclick="stepCheck(-1)" class="calc-key key-num flex-1 rounded-xl flex items-center justify-center text-xs font-bold cursor-pointer" title="Previous Step">
+                      ◀
+                    </button>
+                  </div>
+
+                  <div class="flex-1 flex flex-col justify-between min-w-0">
+                    <div id="calc-expression" class="phone-scroll overflow-y-auto text-right text-[13px] leading-[1.65] font-bold pr-0.5 break-words tabular-nums"></div>
+                    <div id="calc-total" class="lcd-total text-right font-extrabold text-[27px] leading-none tabular-nums pt-1">
+                      ₹ 2,450
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Row: Save | Cash/UPI | Paid ₹ | UPI QR | Scan -->
+                <div class="flex items-center gap-1 mb-2 shrink-0">
+                  <button type="button" onclick="saveCurrentBill()" class="calc-key px-2 py-2 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold flex items-center justify-center gap-0.5 cursor-pointer shrink-0">
+                    <span>✓</span><span data-i18n="phone_save">Save</span>
+                  </button>
+                  <button type="button" onclick="cyclePayMode()" id="pay-mode-btn" class="calc-key phone-card px-2 py-2 rounded-xl text-[10px] font-bold flex items-center justify-center cursor-pointer shrink-0">
+                    Cash ▾
+                  </button>
+                  <input
+                    type="text"
+                    id="paid-input"
+                    oninput="handlePaidSplitMath()"
+                    placeholder="Paid ₹"
+                    class="phone-card flex-1 min-w-0 px-1.5 py-2 rounded-xl text-right text-[10px] font-bold placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums"
+                  />
+                  <button
+                    type="button"
+                    onclick="openUpiQrOverlay()"
+                    class="calc-key px-2 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-extrabold flex items-center justify-center gap-1 cursor-pointer shrink-0 shadow-sm"
+                    title="Generate Instant Exact-Amount UPI QR"
+                  >
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h2m4 0h-2m0 0v3m0-3v-3" />
+                    </svg>
+                    <span>UPI QR</span>
+                  </button>
+                  <button type="button" onclick="quickScanAdd()" class="calc-key phone-card px-2 py-2 rounded-xl text-[10px] font-bold flex items-center justify-center cursor-pointer shrink-0" title="Quick Scan">
+                    Scan
+                  </button>
+                </div>
+
+                <!-- Tactile 3D Keypad -->
+                <div class="grid grid-cols-4 gap-1.5 flex-1 font-extrabold text-base">
+                  <button type="button" onclick="clearBill()" class="calc-key key-clear rounded-xl text-sm cursor-pointer">C</button>
+                  <button type="button" onclick="backspaceCalc()" class="calc-key key-back rounded-xl text-sm cursor-pointer">⌫</button>
+                  <button type="button" onclick="applyPercent()" class="calc-key key-pct rounded-xl text-sm cursor-pointer">%</button>
+                  <button type="button" onclick="pressOp('/')" class="calc-key key-op rounded-xl text-lg cursor-pointer">÷</button>
+
+                  <button type="button" onclick="pressDigit('7')" class="calc-key key-num rounded-xl cursor-pointer">7</button>
+                  <button type="button" onclick="pressDigit('8')" class="calc-key key-num rounded-xl cursor-pointer">8</button>
+                  <button type="button" onclick="pressDigit('9')" class="calc-key key-num rounded-xl cursor-pointer">9</button>
+                  <button type="button" onclick="pressOp('*')" class="calc-key key-op rounded-xl text-lg cursor-pointer">×</button>
+
+                  <button type="button" onclick="pressDigit('4')" class="calc-key key-num rounded-xl cursor-pointer">4</button>
+                  <button type="button" onclick="pressDigit('5')" class="calc-key key-num rounded-xl cursor-pointer">5</button>
+                  <button type="button" onclick="pressDigit('6')" class="calc-key key-num rounded-xl cursor-pointer">6</button>
+                  <button type="button" onclick="pressOp('-')" class="calc-key key-op rounded-xl text-lg cursor-pointer">−</button>
+
+                  <button type="button" onclick="pressDigit('1')" class="calc-key key-num rounded-xl cursor-pointer">1</button>
+                  <button type="button" onclick="pressDigit('2')" class="calc-key key-num rounded-xl cursor-pointer">2</button>
+                  <button type="button" onclick="pressDigit('3')" class="calc-key key-num rounded-xl cursor-pointer">3</button>
+                  <button type="button" onclick="pressOp('+')" class="calc-key key-plus rounded-xl text-xl cursor-pointer">+</button>
+
+                  <button type="button" onclick="pressDigit('0')" class="calc-key key-num rounded-xl cursor-pointer">0</button>
+                  <button type="button" onclick="pressDigit('00')" class="calc-key key-num rounded-xl text-sm cursor-pointer">00</button>
+                  <button type="button" onclick="pressDigit('.')" class="calc-key key-num rounded-xl cursor-pointer">.</button>
+                  <button type="button" onclick="pressEquals()" class="calc-key key-eq rounded-xl text-xl cursor-pointer">=</button>
+                </div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- SCREEN 2: RECENTLY CLEARED (24H)                        -->
+              <!-- ======================================================= -->
+              <div id="phone-tab-recovery" class="hidden flex-1 flex flex-col overflow-hidden">
+                <div class="bg-[#0D1512] text-white px-4 py-3 shrink-0">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold" data-i18n="phone_rec_title">Recently Cleared (24h)</h3>
+                    <button type="button" onclick="switchPhoneTab('calc')" class="text-xs text-emerald-300 font-bold cursor-pointer">✕</button>
+                  </div>
+                  <p class="text-[11px] text-mutedtxt mt-0.5" data-i18n="phone_rec_sub">Auto-saved on Clear (C) • 1-tap restore</p>
+                </div>
+                <div id="recovery-list" class="phone-scroll flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- SCREEN 3: BARCODE PRICE LIST                            -->
+              <!-- ======================================================= -->
+              <div id="phone-tab-barcode" class="hidden flex-1 flex flex-col overflow-hidden">
+                <div class="bg-[#0D1512] text-white px-4 py-3 shrink-0">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold" data-i18n="phone_bc_title">Barcode Price List</h3>
+                    <button type="button" onclick="switchPhoneTab('calc')" class="text-xs text-emerald-300 font-bold cursor-pointer">✕</button>
+                  </div>
+                  <p class="text-[11px] text-mutedtxt mt-0.5" data-i18n="phone_bc_sub">Save selling price once &amp; scan into bills</p>
+                </div>
+                <div class="p-3 space-y-2.5 flex-1 flex flex-col overflow-hidden">
+                  <div class="flex gap-1.5">
+                    <input id="bc-code-input" type="text" placeholder="Scan or enter barcode..." class="phone-card flex-1 px-2.5 py-2 rounded-xl text-xs font-semibold placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                    <button type="button" onclick="fillRandomBarcode()" class="phone-card px-2.5 py-2 rounded-xl text-[11px] font-extrabold text-emerald-700 cursor-pointer">Quick Scan</button>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <input id="bc-price-input" type="number" placeholder="₹ Selling Price" class="phone-card flex-1 px-2.5 py-2 rounded-xl text-xs font-bold placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                    <button type="button" onclick="addBarcodeItem()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">Save</button>
+                  </div>
+                  <div id="barcode-list" class="phone-scroll flex-1 overflow-y-auto space-y-2 pt-1"></div>
+                </div>
+              </div>
+
+              <!-- ======================================================= -->
+              <!-- SCREEN 4: BILL HISTORY & DUE LEDGER (KHATA)             -->
+              <!-- ======================================================= -->
+              <div id="phone-tab-ledger" class="hidden flex-1 flex flex-col overflow-hidden">
+                <div class="bg-[#0D1512] text-white px-4 py-3 shrink-0">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold" data-i18n="phone_khata_title">Bill History &amp; Due Ledger</h3>
+                    <button type="button" onclick="switchPhoneTab('calc')" class="text-xs text-emerald-300 font-bold cursor-pointer">✕</button>
+                  </div>
+                  <p class="text-[11px] text-mutedtxt mt-0.5" data-i18n="phone_khata_sub">Today's Sales, Cash/UPI &amp; Customer Dues</p>
+                </div>
+                <div class="p-3 space-y-2.5 flex-1 flex flex-col overflow-hidden">
+                  <div class="grid grid-cols-3 gap-1.5 text-center tabular-nums">
+                    <div class="phone-card rounded-xl p-1.5">
+                      <span class="block text-[9px] font-bold phone-subtext" data-i18n="phone_sales">Today's Sales</span>
+                      <span id="ledger-sales" class="text-xs font-extrabold">₹ 17,159</span>
+                    </div>
+                    <div class="phone-card rounded-xl p-1.5">
+                      <span class="block text-[9px] font-bold phone-subtext" data-i18n="phone_cash">Cash</span>
+                      <span id="ledger-cash" class="text-xs font-extrabold text-emerald-700">₹ 17,159</span>
+                    </div>
+                    <div class="phone-card rounded-xl p-1.5">
+                      <span class="block text-[9px] font-bold phone-subtext">UPI</span>
+                      <span id="ledger-upi" class="text-xs font-extrabold text-blue-700">₹ 0</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold">
+                    <button type="button" onclick="setLedgerFilter('all')" id="lf-all" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white cursor-pointer" data-i18n="phone_all">All Bills</button>
+                    <button type="button" onclick="setLedgerFilter('khata')" id="lf-khata" class="phone-card px-2.5 py-1 rounded-lg cursor-pointer" data-i18n="phone_khata_btn">Khata</button>
+                    <button type="button" onclick="setLedgerFilter('due')" id="lf-due" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-600/40 text-rose-700 cursor-pointer tabular-nums">Due · ₹1,001</button>
+                  </div>
+
+                  <input id="ledger-search" type="text" oninput="renderLedger()" placeholder="Search customer or bill #..." class="phone-card w-full px-2.5 py-1.5 rounded-xl text-xs placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <div id="ledger-list" class="phone-scroll flex-1 overflow-y-auto space-y-2"></div>
+                </div>
+              </div>
+
+              <!-- Floating Toast inside Phone -->
+              <div id="phone-toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-4 left-1/2 -translate-x-1/2 z-40 bg-[#0D1512] text-emerald-300 border border-emerald-400/50 text-xs font-extrabold px-4 py-2 rounded-full shadow-2xl whitespace-nowrap">
+                Cleared bill restored ✓
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Studio Screen Switcher Tabs Below Phone -->
+          <div class="w-full max-w-[376px] mt-4 p-1.5 rounded-2xl bg-surface border border-white/[0.09] grid grid-cols-4 gap-1 text-[11px] sm:text-xs font-bold">
+            <button type="button" onclick="switchPhoneTab('calc')" id="tab-btn-calc" class="py-2.5 px-1 rounded-xl bg-emerald-500 text-canvas transition-all cursor-pointer min-h-[40px]" data-i18n="tab_calc">Calculator</button>
+            <button type="button" onclick="switchPhoneTab('recovery')" id="tab-btn-recovery" class="py-2.5 px-1 rounded-xl text-bodytxt hover:text-white transition-all cursor-pointer min-h-[40px]" data-i18n="tab_recovery">24h Clear</button>
+            <button type="button" onclick="switchPhoneTab('barcode')" id="tab-btn-barcode" class="py-2.5 px-1 rounded-xl text-bodytxt hover:text-white transition-all cursor-pointer min-h-[40px]" data-i18n="tab_barcode">Barcode</button>
+            <button type="button" onclick="switchPhoneTab('ledger')" id="tab-btn-ledger" class="py-2.5 px-1 rounded-xl text-bodytxt hover:text-white transition-all cursor-pointer min-h-[40px]" data-i18n="tab_ledger">Khata</button>
+          </div>
+          <p class="mt-2.5 text-xs text-mutedtxt text-center max-w-[376px]" data-i18n="studio_hint">
+            Tip: Tap "UPI QR" to generate an exact-amount QR code, or tap the green Mic icon to try Offline Voice Assistant.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. OLD DESK CALCULATOR VS. SMART CALC BILLING                         -->
+  <!-- ===================================================================== -->
+  <section class="py-16 sm:py-22 bg-surface/65 border-y border-white/[0.08]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="cmp_eyebrow">Why Shopkeepers Upgrade</span>
+        <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="cmp_title">
+          Old Desk Calculator vs. Smart Calc Billing
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <div class="p-7 rounded-3xl bg-canvas border border-white/[0.09] space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-bodytxt" data-i18n="cmp_old_title">Old Desk Calculator</h3>
+            <span class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs font-bold" data-i18n="cmp_old_tag">Outdated</span>
+          </div>
+          <ul class="space-y-3.5 text-sm text-bodytxt">
+            <li class="flex items-start gap-2.5"><span class="text-rose-400 font-extrabold">✕</span><span data-i18n="cmp_o1">Press Clear by mistake and the whole bill is gone forever</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-rose-400 font-extrabold">✕</span><span data-i18n="cmp_o2">Customers type wrong amounts on printed static QR standees</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-rose-400 font-extrabold">✕</span><span data-i18n="cmp_o3">Separate paper notebooks for customer dues (Khata)</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-rose-400 font-extrabold">✕</span><span data-i18n="cmp_o4">No daily Cash vs. UPI record or barcode price list</span></li>
+          </ul>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-gradient-to-b from-emerald-500/15 to-surface border border-emerald-400/40 space-y-4 shadow-[0_0_55px_-20px_rgba(16,185,129,0.35)]">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-white">Smart Calc Billing</h3>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold" data-i18n="cmp_new_tag">Built for Shops</span>
+          </div>
+          <ul class="space-y-3.5 text-sm text-white">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="cmp_n1">1-tap 24-hour recovery brings back cleared bills instantly</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="cmp_n2">Instant On-Screen Exact-Amount UPI QR — zero wrong payments</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="cmp_n3">Free Full Khata &amp; Due Ledger + 1-second Barcode Scan</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="cmp_n4">Offline Voice Assistant + Privacy Eye sales toggle</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. BENTO FEATURE SHOWCASE (Featured Exact-Amount UPI QR Card + 6)     -->
+  <!-- ===================================================================== -->
+  <section id="features" class="py-16 sm:py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="feat_eyebrow">Made for Busy Counters</span>
+        <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="feat_title">
+          Everything You Need, Nothing You Don't
+        </h2>
+        <p class="mt-3 text-base text-mutedtxt" data-i18n="feat_subtitle">
+          Fast, reliable, and designed around how Indian shopkeepers actually bill every day.
+        </p>
+      </div>
+
+      <!-- FEATURED WIDE CARD: INSTANT ON-SCREEN EXACT-AMOUNT UPI QR -->
+      <div class="reveal mb-6 p-7 sm:p-9 rounded-3xl bg-gradient-to-r from-emerald-500/18 via-surface2 to-surface border border-emerald-400/40 shadow-[0_0_60px_-22px_rgba(16,185,129,0.3)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold">
+            <span data-i18n="f_qr_badge">NEW HIGHLIGHT • 100% FREE</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="f_qr_title">
+            Instant On-Screen Exact-Amount UPI QR
+          </h3>
+          <p class="text-sm sm:text-base text-bodytxt leading-relaxed" data-i18n="f_qr_desc">
+            Show a fresh UPI QR code right on your phone screen locked to the exact bill total. Works with GPay, PhonePe, Paytm &amp; BHIM — customers scan and pay in 2 seconds without ever typing the wrong amount.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="document.getElementById('live-demo').scrollIntoView({behavior:'smooth'}); setTimeout(openUpiQrOverlay, 450);"
+          class="btn-emerald px-6 py-3.5 rounded-2xl text-canvas text-sm font-extrabold whitespace-nowrap cursor-pointer shrink-0 min-h-[48px]"
+          data-i18n="f_qr_try"
+        >
+          Try UPI QR in Live Demo →
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1: 24h Clear Recovery -->
+        <div class="reveal glass-card p-7 rounded-3xl">
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="f1_title">24-Hour Clear Recovery</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="f1_desc">
+            Never panic over an accidental Clear press. Every cleared bill stays safely saved for 24 hours and restores in one tap.
+          </p>
+        </div>
+
+        <!-- Feature 2: Step-by-Step Check & Correct -->
+        <div class="reveal glass-card p-7 rounded-3xl">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-amber-300 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="f2_title">Step-by-Step Check &amp; Correct</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="f2_desc">
+            Review every single item forward or backward and fix any wrong number without re-typing the whole bill.
+          </p>
+        </div>
+
+        <!-- Feature 3: Full Khata & Due Ledger (Free) -->
+        <div class="reveal glass-card p-7 rounded-3xl">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-extrabold" data-i18n="badge_free">100% Free</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="f3_title">Full Khata &amp; Due Ledger</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="f3_desc">
+            Track Today's Sales, Cash vs. UPI collections, and customer dues cleanly in both English and Hindi — completely free forever.
+          </p>
+        </div>
+
+        <!-- Feature 4: Barcode Price List -->
+        <div class="reveal glass-card p-7 rounded-3xl">
+          <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-400/35 text-blue-300 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 011-1h2m10 0h2a1 1 0 011 1v2m0 10v2a1 1 0 01-1 1h-2M7 20H5a1 1 0 01-1-1v-2M8 9v6m4-6v6m4-6v6"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="f4_title">Barcode Price List</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="f4_desc">
+            Save a product's selling price once, then scan its barcode straight into the bill in a single second.
+          </p>
+        </div>
+
+        <!-- Feature 5: Offline Voice Assistant -->
+        <div class="reveal glass-card p-7 rounded-3xl">
+          <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-400/35 text-teal-300 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="f5_title">Offline Voice Assistant</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="f5_desc">
+            Hear totals read aloud and add items hands-free with custom voice speeds (0.8x to 1.5x) — works with zero internet.
+          </p>
+        </div>
+
+        <!-- Feature 6: 100% Offline Privacy -->
+        <div class="reveal glass-card p-7 rounded-3xl">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="f6_title">Privacy Eye Toggle</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="f6_desc">
+            Tap the Eye icon anytime to hide your daily sales total when customers are standing near the counter.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. 100% SAFE & PRIVATE — BUILT FOR SHOPKEEPER TRUST                   -->
+  <!-- ===================================================================== -->
+  <section id="safety" class="py-16 sm:py-24 bg-surface/65 border-y border-white/[0.08] scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="safe_eyebrow">Download With Full Confidence</span>
+        <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="safe_title">
+          100% Safe &amp; Private — Built for Shopkeeper Trust
+        </h2>
+        <p class="mt-3 text-base text-mutedtxt" data-i18n="safe_subtitle">
+          No hidden tracking, no bank passwords, and no data ever leaves your phone.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
+        <div class="glass-card p-6 rounded-3xl flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white" data-i18n="s1_t">Your Shop Data Stays Only on Your Phone</h3>
+            <p class="mt-1.5 text-sm text-bodytxt leading-relaxed" data-i18n="s1_d">
+              Works 100% offline. Your sales, bills, and customer Khata are never uploaded to any outside server.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-3xl flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white" data-i18n="s2_t">No Login, No OTP, No Bank Details Needed</h3>
+            <p class="mt-1.5 text-sm text-bodytxt leading-relaxed" data-i18n="s2_d">
+              Start billing in 5 seconds. No phone number registration or bank passwords — for UPI QR, you simply enter your own public UPI ID once.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-3xl flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white" data-i18n="s3_t">Zero Invasive Permissions</h3>
+            <p class="mt-1.5 text-sm text-bodytxt leading-relaxed" data-i18n="s3_d">
+              Never asks for your SMS, OTPs, Contacts, or Gallery. Only asks for Camera (optional, for Barcode Scan) and Mic (optional, for Voice).
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-3xl flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white" data-i18n="s4_t">Officially Signed &amp; Clean</h3>
+            <p class="mt-1.5 text-sm text-bodytxt leading-relaxed" data-i18n="s4_d">
+              Built and digitally signed directly by developer Aman Sahu. Clean 23.2 MB Android installer with no spyware or full-screen billing ads.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Friendly Reassurance Box: Why Android Shows a Safety Popup -->
+      <div class="reveal mt-6 p-6 sm:p-7 rounded-3xl bg-amber-500/10 border border-amber-400/35 flex flex-col sm:flex-row items-start gap-4">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/40 text-amber-200 flex items-center justify-center shrink-0 text-lg font-extrabold">
+          ℹ
+        </div>
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-200" data-i18n="popup_box_title">
+            Why Android Shows a Safety Popup During Direct Download
+          </h3>
+          <p class="mt-1.5 text-sm text-bodytxt leading-relaxed" data-i18n="popup_box_desc">
+            Whenever you download any app directly from a website instead of Play Store, Android automatically shows a standard "Install unknown apps" message. It is completely normal — just tap "Allow" once to install safely.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. PRICING SECTION: FREE FOREVER vs PRO (NO KHATA IN PRO)             -->
+  <!-- ===================================================================== -->
+  <section id="pricing" class="py-16 sm:py-24 scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="plan_eyebrow">Simple &amp; Honest Pricing</span>
+        <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="plan_title">
+          All Core Billing, UPI QR &amp; Khata Is Free Forever
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <!-- FREE FOREVER -->
+        <div class="glass-card p-8 rounded-3xl flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-white" data-i18n="plan_free_name">Free Forever</h3>
+              <span class="text-2xl font-extrabold text-emerald-300 tabular-nums">₹0</span>
+            </div>
+            <p class="mt-2 text-sm text-mutedtxt" data-i18n="plan_free_desc">Everything your shop needs for daily billing, UPI QR &amp; Khata — completely free.</p>
+            <ul class="mt-6 space-y-3 text-sm text-bodytxt">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pf_1">Calculator Speed Billing + Step-by-Step Check &amp; Correct</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pf_2">Full Khata &amp; Customer Due Ledger (Daily Cash/UPI &amp; Due tracking)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pf_3">Instant On-Screen Exact-Amount UPI QR</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pf_4">24-Hour Accidental Clear Recovery</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pf_5">Barcode Price List &amp; Quick Scan</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pf_6">100% Offline Privacy • English &amp; हिंदी</span></li>
+            </ul>
+          </div>
+          <a
+            href="https://github.com/gmailamansahugit/smart-calc-billing-releases/releases/download/v1.0.0/SmartCalcBilling.apk"
+            class="btn-emerald w-full py-3.5 rounded-2xl text-canvas font-extrabold text-sm text-center min-h-[50px] flex items-center justify-center"
+            data-i18n="plan_free_cta"
+          >
+            Download Free App
+          </a>
+        </div>
+
+        <!-- PRO PLAN (One-Time Activation Key — Strictly Power Upgrades) -->
+        <div class="relative p-8 rounded-3xl bg-gradient-to-b from-emerald-500/15 to-surface border border-emerald-400/40 shadow-[0_0_60px_-20px_rgba(16,185,129,0.32)] flex flex-col justify-between space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-xs font-extrabold mb-3" data-i18n="plan_pro_badge">
+              One-Time Activation Key
+            </span>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-white">Smart Calc Pro</h3>
+              <span class="text-sm font-extrabold text-emerald-300" data-i18n="plan_pro_tag">Pro Key</span>
+            </div>
+            <p class="mt-2 text-sm text-bodytxt" data-i18n="plan_pro_desc">Optional power-user upgrades for an even cleaner, faster counter experience.</p>
+            <ul class="mt-6 space-y-3 text-sm text-white">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pp_1">Ad-free clean workspace</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pp_2">Premium custom themes (ApaperMAN &amp; upcoming themes)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pp_3">Offline Voice Assistant speed &amp; voice controls</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pp_4">Priority WhatsApp &amp; Email support</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-extrabold">✓</span><span data-i18n="pp_5">Early access to new shop tools</span></li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openModal('pro-modal')"
+            class="w-full py-3.5 rounded-2xl bg-surface2 hover:bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-extrabold text-sm text-center cursor-pointer transition-colors min-h-[50px]"
+            data-i18n="plan_pro_cta"
+          >
+            Request Pro Key
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. STORE AVAILABILITY STRIP                                           -->
+  <!-- ===================================================================== -->
+  <section class="py-12 sm:py-16 bg-surface/65 border-y border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="stores_eyebrow">Where to Get It</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-white" data-i18n="stores_title">Available Now &amp; Coming Soon</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a
+          href="https://github.com/gmailamansahugit/smart-calc-billing-releases/releases/download/v1.0.0/SmartCalcBilling.apk"
+          class="p-5 rounded-2xl bg-emerald-500/15 border border-emerald-400/45 hover:bg-emerald-500/25 transition-all flex items-center justify-between gap-3"
+        >
+          <div>
+            <span class="block text-sm font-extrabold text-white" data-i18n="store_direct">Direct Android Download</span>
+            <span class="block text-xs text-emerald-200 font-semibold mt-0.5 tabular-nums">v1.0.0 • 23.2 MB</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500 text-canvas text-[11px] font-extrabold shrink-0" data-i18n="badge_live">Live Now</span>
+        </a>
+
+        <div class="p-5 rounded-2xl bg-canvas border border-white/[0.09] flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-sm font-bold text-white">PhonePe Appstore</span>
+            <span class="block text-xs text-mutedtxt mt-0.5" data-i18n="store_soon_sub">Launching shortly</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-surface2 border border-white/10 text-bodytxt text-[11px] font-bold shrink-0" data-i18n="badge_soon">Coming Soon</span>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-canvas border border-white/[0.09] flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-sm font-bold text-white">Xiaomi GetApps</span>
+            <span class="block text-xs text-mutedtxt mt-0.5" data-i18n="store_soon_sub">Launching shortly</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-surface2 border border-white/10 text-bodytxt text-[11px] font-bold shrink-0" data-i18n="badge_soon">Coming Soon</span>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-canvas border border-white/[0.09] flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-sm font-bold text-white">Samsung Galaxy Store</span>
+            <span class="block text-xs text-mutedtxt mt-0.5" data-i18n="store_soon_sub">Launching shortly</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-surface2 border border-white/10 text-bodytxt text-[11px] font-bold shrink-0" data-i18n="badge_soon">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SIMPLE 3-STEP INSTALL GUIDE                                        -->
+  <!-- ===================================================================== -->
+  <section id="install" class="py-16 sm:py-24 scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="inst_eyebrow">Takes 10 Seconds</span>
+        <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="inst_title">
+          Simple 3-Step Installation
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <div class="glass-card p-6 rounded-3xl">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-canvas font-extrabold text-lg flex items-center justify-center mb-4">1</div>
+          <h3 class="text-base font-extrabold text-white mb-2" data-i18n="inst_1_t">Tap Download</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="inst_1_d">
+            Tap any Download button on this page to save Smart Calc Billing directly on your Android phone.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-3xl">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-canvas font-extrabold text-lg flex items-center justify-center mb-4">2</div>
+          <h3 class="text-base font-extrabold text-white mb-2" data-i18n="inst_2_t">Allow Install</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="inst_2_d">
+            Open the downloaded file from your phone's downloads and tap "Allow" if Android asks for permission.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-3xl">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-canvas font-extrabold text-lg flex items-center justify-center mb-4">3</div>
+          <h3 class="text-base font-extrabold text-white mb-2" data-i18n="inst_3_t">Start Billing in 10 Seconds</h3>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="inst_3_d">
+            Tap Install, open Smart Calc Billing, and start billing your customers right away — no login required.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center reveal">
+        <a
+          href="https://github.com/gmailamansahugit/smart-calc-billing-releases/releases/download/v1.0.0/SmartCalcBilling.apk"
+          class="btn-emerald inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-canvas font-extrabold text-base min-h-[54px]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span data-i18n="hero_cta_primary">Download Free App (23.2 MB)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9. INTERACTIVE FAQ ACCORDION                                          -->
+  <!-- ===================================================================== -->
+  <section id="faq" class="py-16 sm:py-24 bg-surface/65 border-y border-white/[0.08]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="faq_eyebrow">Questions &amp; Answers</span>
+        <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="faq_title">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-3 reveal">
+        <div class="faq-item rounded-2xl bg-canvas border border-white/[0.09] overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-white hover:bg-surface2 transition-colors cursor-pointer min-h-[56px]">
+            <span data-i18n="faq_q1">How does Instant On-Screen UPI QR work?</span>
+            <svg class="faq-icon w-5 h-5 text-emerald-300 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer hidden px-5 pb-5 text-sm text-bodytxt leading-relaxed" data-i18n="faq_a1">
+            Simply save your own public UPI ID once in settings. Whenever you finish a bill, tap UPI QR — the app generates a QR code locked to that exact amount so customers can scan with GPay, PhonePe, Paytm, or BHIM without typing any numbers.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-canvas border border-white/[0.09] overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-white hover:bg-surface2 transition-colors cursor-pointer min-h-[56px]">
+            <span data-i18n="faq_q2">Does it work without internet?</span>
+            <svg class="faq-icon w-5 h-5 text-emerald-300 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer hidden px-5 pb-5 text-sm text-bodytxt leading-relaxed" data-i18n="faq_a2">
+            Yes, 100%. Calculator billing, Instant On-Screen UPI QR generation, Step-by-Step Check &amp; Correct, 24-hour clear recovery, barcode scanning, Offline Voice Assistant, and your Full Khata ledger all work completely without internet.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-canvas border border-white/[0.09] overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-white hover:bg-surface2 transition-colors cursor-pointer min-h-[56px]">
+            <span data-i18n="faq_q3">Is the Full Khata &amp; Customer Due Ledger really free?</span>
+            <svg class="faq-icon w-5 h-5 text-emerald-300 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer hidden px-5 pb-5 text-sm text-bodytxt leading-relaxed" data-i18n="faq_a3">
+            Yes! Full Khata, customer due tracking, daily Cash/UPI sales breakdown, Instant UPI QR, barcode price list, and 24-hour mistake recovery are all included in the Free Forever plan.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-canvas border border-white/[0.09] overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-white hover:bg-surface2 transition-colors cursor-pointer min-h-[56px]">
+            <span data-i18n="faq_q4">Is my shop's sales data safe and private?</span>
+            <svg class="faq-icon w-5 h-5 text-emerald-300 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer hidden px-5 pb-5 text-sm text-bodytxt leading-relaxed" data-i18n="faq_a4">
+            Yes. All your bills, daily sales, Khata dues, and barcode prices stay strictly on your own phone. No login, no OTP, and no bank passwords are ever needed.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 10. CONTACT, SUPPORT & SOCIAL PLACEHOLDERS                            -->
+  <!-- ===================================================================== -->
+  <section id="support" class="py-16 sm:py-20 scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <div class="reveal glass-card p-7 sm:p-10 rounded-[2rem] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="space-y-3 max-w-lg">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300" data-i18n="sup_eyebrow">Contact &amp; Support</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="sup_title">Need Help or Have a Suggestion?</h2>
+          <p class="text-sm text-bodytxt leading-relaxed" data-i18n="sup_desc">
+            Reach out directly for installation help, Pro Key requests, or feature ideas for your shop.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <a
+              href="mailto:gmail.amansahu@gmail.com?subject=Smart%20Calc%20Billing%20Support"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-extrabold transition-colors min-h-[44px]"
+            >
+              <span>✉</span>
+              <span>gmail.amansahu@gmail.com</span>
+            </a>
+            <button
+              type="button"
+              onclick="copySupportEmail()"
+              class="px-4 py-3 rounded-xl bg-surface2 hover:bg-emerald-500/15 border border-white/15 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer min-h-[44px]"
+              data-i18n="copy_email"
+            >
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean Placeholder Buttons for WhatsApp, YouTube & Instagram -->
+        <div class="w-full lg:w-auto flex flex-col gap-2.5">
+          <span class="text-xs font-bold text-mutedtxt" data-i18n="sup_channels">Community &amp; Demo Channels</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="showSiteToast(t('toast_soon_channel'))" class="px-4 py-2.5 rounded-xl bg-surface2 hover:bg-emerald-500/15 border border-white/10 text-bodytxt text-xs font-bold transition-colors cursor-pointer min-h-[42px]" data-i18n="ch_wa">WhatsApp Support</button>
+            <button type="button" onclick="showSiteToast(t('toast_soon_channel'))" class="px-4 py-2.5 rounded-xl bg-surface2 hover:bg-emerald-500/15 border border-white/10 text-bodytxt text-xs font-bold transition-colors cursor-pointer min-h-[42px]" data-i18n="ch_yt">YouTube Demos</button>
+            <button type="button" onclick="showSiteToast(t('toast_soon_channel'))" class="px-4 py-2.5 rounded-xl bg-surface2 hover:bg-emerald-500/15 border border-white/10 text-bodytxt text-xs font-bold transition-colors cursor-pointer min-h-[42px]" data-i18n="ch_ig">Instagram Reels</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Clean Minimal Footer with Exact Light App Logo -->
+  <footer id="site-footer" class="border-t border-white/[0.09] bg-canvas py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-3">
+        <svg class="w-9 h-9 app-logo-light shrink-0" aria-hidden="true">
+          <use href="#scb-exact-logo"></use>
+        </svg>
+        <div>
+          <span class="font-extrabold text-white block leading-tight">Smart Calc Billing</span>
+          <span class="text-xs text-mutedtxt" data-i18n="footer_built">Made with care for Indian Shopkeepers by Aman Sahu</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-6 text-xs sm:text-sm font-semibold text-bodytxt">
+        <button type="button" onclick="openModal('privacy-modal')" class="hover:text-emerald-300 transition-colors cursor-pointer" data-i18n="footer_privacy">Privacy Policy</button>
+        <a href="mailto:gmail.amansahu@gmail.com" class="hover:text-emerald-300 transition-colors">gmail.amansahu@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 11. MOBILE STICKY BOTTOM DOWNLOAD BAR (<768px)                        -->
+  <!-- ===================================================================== -->
+  <div id="mobile-sticky-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 translate-y-full transition-transform duration-300 p-3 bg-[#060B09]/95 backdrop-blur-xl border-t border-white/15">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-9 h-9 app-logo-light shrink-0" aria-hidden="true">
+          <use href="#scb-exact-logo"></use>
+        </svg>
+        <div class="min-w-0">
+          <p class="text-xs font-extrabold text-white truncate">Smart Calc Billing</p>
+          <p class="text-[11px] text-emerald-300 font-semibold tabular-nums" data-i18n="sticky_sub">v1.0.0 • 23.2 MB • Free</p>
+        </div>
+      </div>
+      <a
+        href="https://github.com/gmailamansahugit/smart-calc-billing-releases/releases/download/v1.0.0/SmartCalcBilling.apk"
+        class="btn-emerald inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-canvas text-xs font-extrabold shrink-0 min-h-[44px]"
+        data-i18n="nav_download"
+      >
+        Download
+      </a>
+    </div>
+  </div>
+
+  <!-- Global Toast -->
+  <div id="site-toast" class="pointer-events-none opacity-0 transition-opacity duration-200 fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-surface2 text-emerald-200 border border-emerald-400/45 text-xs font-extrabold px-4 py-2.5 rounded-full shadow-2xl">
+    Email copied ✓
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: REQUEST PRO KEY & PRIVACY POLICY                              -->
+  <!-- ===================================================================== -->
+  <div id="pro-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-surface border border-emerald-400/35 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <h3 class="text-lg font-extrabold text-white" data-i18n="pro_modal_title">Request Pro Activation Key</h3>
+        <button type="button" onclick="closeModal('pro-modal')" class="w-9 h-9 rounded-lg text-bodytxt hover:bg-surface2 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-bodytxt leading-relaxed">
+        <p data-i18n="pro_modal_desc">
+          To unlock the Ad-free workspace, Premium custom themes (ApaperMAN &amp; upcoming themes), Offline Voice Assistant speed controls, Priority Support, and Early Access, email Aman Sahu:
+        </p>
+        <div class="p-4 rounded-2xl bg-canvas border border-white/10 text-center">
+          <span class="block text-xs text-mutedtxt mb-1" data-i18n="pro_modal_email_label">Direct Support Email</span>
+          <span class="text-base font-extrabold text-emerald-300">gmail.amansahu@gmail.com</span>
+        </div>
+        <a
+          href="mailto:gmail.amansahu@gmail.com?subject=Request%20Smart%20Calc%20Pro%20Activation%20Key&body=Hi%20Aman%2C%0A%0AI%20would%20like%20to%20request%20a%20Smart%20Calc%20Pro%20activation%20key%20for%20my%20shop.%0A%0AShop%20Name%3A%20%0APhone%20Model%3A%20"
+          class="btn-emerald w-full py-3.5 rounded-2xl text-canvas font-extrabold text-sm flex items-center justify-center gap-2 min-h-[48px]"
+          data-i18n="pro_modal_btn"
+        >
+          <span>✉</span> Open Email App to Request Key
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-surface border border-white/15 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <h3 class="text-lg font-extrabold text-white" data-i18n="footer_privacy">Privacy Policy</h3>
+        <button type="button" onclick="closeModal('privacy-modal')" class="w-9 h-9 rounded-lg text-bodytxt hover:bg-surface2 cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 max-h-[65vh] overflow-y-auto space-y-3.5 text-sm text-bodytxt leading-relaxed">
+        <p class="font-extrabold text-white">Smart Calc Billing — Aman Sahu</p>
+        <p data-i18n="priv_1">1. 100% On Your Own Phone: Every bill, daily sales total, customer Khata due, and barcode price list stays safely stored on your own Android phone. Nothing is ever uploaded.</p>
+        <p data-i18n="priv_2">2. Zero Invasive Permissions: We never ask for SMS, OTPs, Contacts, or Gallery. Camera and Microphone are strictly optional for Barcode Scan and Offline Voice.</p>
+        <p data-i18n="priv_3">3. Zero Data Sharing: We never collect, track, or sell your personal or shop information.</p>
+      </div>
+      <div class="px-6 py-3.5 bg-canvas border-t border-white/10 flex justify-end">
+        <button type="button" onclick="closeModal('privacy-modal')" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-canvas text-xs font-extrabold cursor-pointer" data-i18n="btn_close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: BILINGUAL I18N, UPI QR OVERLAY, VOICE & PHONE DEMO        -->
+  <!-- ===================================================================== -->
+  <script>
+    let currentLang = 'en';
+
+    const i18n = {
+      en: {
+        brand_sub: 'Offline Shop Billing',
+        nav_features: 'Features',
+        nav_demo: 'Live Demo',
+        nav_safety: '100% Safe',
+        nav_pricing: 'Pricing',
+        nav_install: 'Install',
+        nav_support: 'Support',
+        nav_download: 'Download',
+        hero_badge: 'Made for Indian Shopkeepers • 100% Offline',
+        hero_title_1: 'Billing at Calculator Speed.',
+        hero_title_2: 'Zero Lost Bills.',
+        hero_subtitle: 'A fast shop calculator with Instant On-Screen UPI QR (exact bill amount), Free Full Khata & Due Ledger, 24-hour mistake recovery, Step-by-Step Check & Correct, Barcode Price List, and Offline Voice Assistant.',
+        hero_cta_primary: 'Download Free App (23.2 MB)',
+        hero_cta_secondary: 'Try Live Demo',
+        hero_meta: 'v1.0.0 • 23.2 MB • Free Android App',
+        trust_1: '100% Safe & Virus-Free',
+        trust_2: 'Works Offline — No Data Leaves Phone',
+        trust_3: 'No Login or Bank Password Needed',
+        studio_theme_label: 'App Theme:',
+        phone_voice_title: 'Offline Voice Assistant',
+        phone_voice_ready: 'Ready offline — tap a voice command:',
+        vc_total: 'Speak Total',
+        vc_add: '+ 250 + 180',
+        vc_last3: 'Read Last 3',
+        qr_header: 'Scan & Pay via UPI',
+        qr_exact_label: 'Exact Locked Amount',
+        qr_note: 'Amount is auto-locked. Customer cannot enter the wrong total.',
+        qr_mark_paid: 'Mark Paid via UPI ✓',
+        phone_save: 'Save',
+        phone_rec_title: 'Recently Cleared (24h)',
+        phone_rec_sub: 'Auto-saved on Clear (C) • 1-tap restore',
+        phone_bc_title: 'Barcode Price List',
+        phone_bc_sub: 'Save selling price once & scan into bills',
+        phone_khata_title: 'Bill History & Due Ledger',
+        phone_khata_sub: "Today's Sales, Cash/UPI & Customer Dues",
+        phone_sales: "Today's Sales",
+        phone_cash: 'Cash',
+        phone_all: 'All Bills',
+        phone_khata_btn: 'Khata',
+        tab_calc: 'Calculator',
+        tab_recovery: '24h Clear',
+        tab_barcode: 'Barcode',
+        tab_ledger: 'Khata',
+        studio_hint: 'Tip: Tap "UPI QR" to generate an exact-amount QR code, or tap the green Mic icon to try Offline Voice Assistant.',
+        cmp_eyebrow: 'Why Shopkeepers Upgrade',
+        cmp_title: 'Old Desk Calculator vs. Smart Calc Billing',
+        cmp_old_title: 'Old Desk Calculator',
+        cmp_old_tag: 'Outdated',
+        cmp_o1: 'Press Clear by mistake and the whole bill is gone forever',
+        cmp_o2: 'Customers type wrong amounts on printed static QR standees',
+        cmp_o3: 'Separate paper notebooks for customer dues (Khata)',
+        cmp_o4: 'No daily Cash vs. UPI record or barcode price list',
+        cmp_new_tag: 'Built for Shops',
+        cmp_n1: '1-tap 24-hour recovery brings back cleared bills instantly',
+        cmp_n2: 'Instant On-Screen Exact-Amount UPI QR — zero wrong payments',
+        cmp_n3: 'Free Full Khata & Due Ledger + 1-second Barcode Scan',
+        cmp_n4: 'Offline Voice Assistant + Privacy Eye sales toggle',
+        feat_eyebrow: 'Made for Busy Counters',
+        feat_title: "Everything You Need, Nothing You Don't",
+        feat_subtitle: 'Fast, reliable, and designed around how Indian shopkeepers actually bill every day.',
+        f_qr_badge: 'NEW HIGHLIGHT • 100% FREE',
+        f_qr_title: 'Instant On-Screen Exact-Amount UPI QR',
+        f_qr_desc: 'Show a fresh UPI QR code right on your phone screen locked to the exact bill total. Works with GPay, PhonePe, Paytm & BHIM — customers scan and pay in 2 seconds without ever typing the wrong amount.',
+        f_qr_try: 'Try UPI QR in Live Demo →',
+        badge_free: '100% Free',
+        f1_title: '24-Hour Clear Recovery',
+        f1_desc: 'Never panic over an accidental Clear press. Every cleared bill stays safely saved for 24 hours and restores in one tap.',
+        f2_title: 'Step-by-Step Check & Correct',
+        f2_desc: 'Review every single item forward or backward and fix any wrong number without re-typing the whole bill.',
+        f3_title: 'Full Khata & Due Ledger',
+        f3_desc: "Track Today's Sales, Cash vs. UPI collections, and customer dues cleanly in both English and Hindi — completely free forever.",
+        f4_title: 'Barcode Price List',
+        f4_desc: "Save a product's selling price once, then scan its barcode straight into the bill in a single second.",
+        f5_title: 'Offline Voice Assistant',
+        f5_desc: 'Hear totals read aloud and add items hands-free with custom voice speeds (0.8x to 1.5x) — works with zero internet.',
+        f6_title: 'Privacy Eye Toggle',
+        f6_desc: 'Tap the Eye icon anytime to hide your daily sales total when customers are standing near the counter.',
+        safe_eyebrow: 'Download With Full Confidence',
+        safe_title: '100% Safe & Private — Built for Shopkeeper Trust',
+        safe_subtitle: 'No hidden tracking, no bank passwords, and no data ever leaves your phone.',
+        s1_t: 'Your Shop Data Stays Only on Your Phone',
+        s1_d: 'Works 100% offline. Your sales, bills, and customer Khata are never uploaded to any outside server.',
+        s2_t: 'No Login, No OTP, No Bank Details Needed',
+        s2_d: 'Start billing in 5 seconds. No phone number registration or bank passwords — for UPI QR, you simply enter your own public UPI ID once.',
+        s3_t: 'Zero Invasive Permissions',
+        s3_d: 'Never asks for your SMS, OTPs, Contacts, or Gallery. Only asks for Camera (optional, for Barcode Scan) and Mic (optional, for Voice).',
+        s4_t: 'Officially Signed & Clean',
+        s4_d: 'Built and digitally signed directly by developer Aman Sahu. Clean 23.2 MB Android installer with no spyware or full-screen billing ads.',
+        popup_box_title: 'Why Android Shows a Safety Popup During Direct Download',
+        popup_box_desc: 'Whenever you download any app directly from a website instead of Play Store, Android automatically shows a standard "Install unknown apps" message. It is completely normal — just tap "Allow" once to install safely.',
+        plan_eyebrow: 'Simple & Honest Pricing',
+        plan_title: 'All Core Billing, UPI QR & Khata Is Free Forever',
+        plan_free_name: 'Free Forever',
+        plan_free_desc: 'Everything your shop needs for daily billing, UPI QR & Khata — completely free.',
+        pf_1: 'Calculator Speed Billing + Step-by-Step Check & Correct',
+        pf_2: 'Full Khata & Customer Due Ledger (Daily Cash/UPI & Due tracking)',
+        pf_3: 'Instant On-Screen Exact-Amount UPI QR',
+        pf_4: '24-Hour Accidental Clear Recovery',
+        pf_5: 'Barcode Price List & Quick Scan',
+        pf_6: '100% Offline Privacy • English & हिंदी',
+        plan_free_cta: 'Download Free App',
+        plan_pro_badge: 'One-Time Activation Key',
+        plan_pro_tag: 'Pro Key',
+        plan_pro_desc: 'Optional power-user upgrades for an even cleaner, faster counter experience.',
+        pp_1: 'Ad-free clean workspace',
+        pp_2: 'Premium custom themes (ApaperMAN & upcoming themes)',
+        pp_3: 'Offline Voice Assistant speed & voice controls',
+        pp_4: 'Priority WhatsApp & Email support',
+        pp_5: 'Early access to new shop tools',
+        plan_pro_cta: 'Request Pro Key',
+        stores_eyebrow: 'Where to Get It',
+        stores_title: 'Available Now & Coming Soon',
+        store_direct: 'Direct Android Download',
+        badge_live: 'Live Now',
+        store_soon_sub: 'Launching shortly',
+        badge_soon: 'Coming Soon',
+        inst_eyebrow: 'Takes 10 Seconds',
+        inst_title: 'Simple 3-Step Installation',
+        inst_1_t: 'Tap Download',
+        inst_1_d: 'Tap any Download button on this page to save Smart Calc Billing directly on your Android phone.',
+        inst_2_t: 'Allow Install',
+        inst_2_d: "Open the downloaded file from your phone's downloads and tap \"Allow\" if Android asks for permission.",
+        inst_3_t: 'Start Billing in 10 Seconds',
+        inst_3_d: 'Tap Install, open Smart Calc Billing, and start billing your customers right away — no login required.',
+        faq_eyebrow: 'Questions & Answers',
+        faq_title: 'Frequently Asked Questions',
+        faq_q1: 'How does Instant On-Screen UPI QR work?',
+        faq_a1: 'Simply save your own public UPI ID once in settings. Whenever you finish a bill, tap UPI QR — the app generates a QR code locked to that exact amount so customers can scan with GPay, PhonePe, Paytm, or BHIM without typing any numbers.',
+        faq_q2: 'Does it work without internet?',
+        faq_a2: 'Yes, 100%. Calculator billing, Instant On-Screen UPI QR generation, Step-by-Step Check & Correct, 24-hour clear recovery, barcode scanning, Offline Voice Assistant, and your Full Khata ledger all work completely without internet.',
+        faq_q3: 'Is the Full Khata & Customer Due Ledger really free?',
+        faq_a3: 'Yes! Full Khata, customer due tracking, daily Cash/UPI sales breakdown, Instant UPI QR, barcode price list, and 24-hour mistake recovery are all included in the Free Forever plan.',
+        faq_q4: "Is my shop's sales data safe and private?",
+        faq_a4: 'Yes. All your bills, daily sales, Khata dues, and barcode prices stay strictly on your own phone. No login, no OTP, and no bank passwords are ever needed.',
+        sup_eyebrow: 'Contact & Support',
+        sup_title: 'Need Help or Have a Suggestion?',
+        sup_desc: 'Reach out directly for installation help, Pro Key requests, or feature ideas for your shop.',
+        copy_email: 'Copy Email',
+        sup_channels: 'Community & Demo Channels',
+        ch_wa: 'WhatsApp Support',
+        ch_yt: 'YouTube Demos',
+        ch_ig: 'Instagram Reels',
+        footer_built: 'Made with care for Indian Shopkeepers by Aman Sahu',
+        footer_privacy: 'Privacy Policy',
+        sticky_sub: 'v1.0.0 • 23.2 MB • Free',
+        pro_modal_title: 'Request Pro Activation Key',
+        pro_modal_desc: 'To unlock the Ad-free workspace, Premium custom themes (ApaperMAN & upcoming themes), Offline Voice Assistant speed controls, Priority Support, and Early Access, email Aman Sahu:',
+        pro_modal_email_label: 'Direct Support Email',
+        pro_modal_btn: 'Open Email App to Request Key',
+        priv_1: '1. 100% On Your Own Phone: Every bill, daily sales total, customer Khata due, and barcode price list stays safely stored on your own Android phone. Nothing is ever uploaded.',
+        priv_2: '2. Zero Invasive Permissions: We never ask for SMS, OTPs, Contacts, or Gallery. Camera and Microphone are strictly optional for Barcode Scan and Offline Voice.',
+        priv_3: '3. Zero Data Sharing: We never collect, track, or sell your personal or shop information.',
+        btn_close: 'Close',
+        toast_email: 'gmail.amansahu@gmail.com copied ✓',
+        toast_soon_channel: 'Channel link launching soon ✓',
+        toast_restored: 'Cleared bill restored ✓',
+        toast_saved_24h: 'Saved to Recently Cleared (24h) ✓',
+        toast_bc_saved: 'Barcode price saved ✓',
+        toast_bc_err: 'Enter barcode & price',
+        toast_enter_first: 'Enter items first',
+      },
+      hi: {
+        brand_sub: 'ऑफ़लाइन शॉप बिलिंग',
+        nav_features: 'फीचर्स',
+        nav_demo: 'लाइव डेमो',
+        nav_safety: '100% सुरक्षित',
+        nav_pricing: 'कीमत',
+        nav_install: 'इंस्टॉल',
+        nav_support: 'सपोर्ट',
+        nav_download: 'डाउनलोड',
+        hero_badge: 'भारतीय दुकानदारों के लिए निर्मित • 100% ऑफ़लाइन',
+        hero_title_1: 'कैलकुलेटर की रफ़्तार से बिलिंग।',
+        hero_title_2: 'अब कोई बिल नहीं खोएगा।',
+        hero_subtitle: 'तेज़ शॉप कैलकुलेटर, सटीक अमाउंट वाला ऑन-स्क्रीन UPI QR, मुफ़्त पूरा खाता और उधार लेजर, 24-घंटे गलती रिकवरी, स्टेप-बाय-स्टेप चेक, बारकोड प्राइस लिस्ट और ऑफ़लाइन वॉइस असिस्टेंट।',
+        hero_cta_primary: 'मुफ़्त ऐप डाउनलोड करें (23.2 MB)',
+        hero_cta_secondary: 'लाइव डेमो आज़माएँ',
+        hero_meta: 'v1.0.0 • 23.2 MB • मुफ़्त Android ऐप',
+        trust_1: '100% सुरक्षित और वायरस-मुक्त',
+        trust_2: 'ऑफ़लाइन चलता है — डेटा फ़ोन से बाहर नहीं जाता',
+        trust_3: 'कोई लॉगिन या बैंक पासवर्ड नहीं चाहिए',
+        studio_theme_label: 'ऐप थीम:',
+        phone_voice_title: 'ऑफ़लाइन वॉइस असिस्टेंट',
+        phone_voice_ready: 'ऑफ़लाइन तैयार — वॉइस कमांड चुनें:',
+        vc_total: 'टोटल सुनें',
+        vc_add: '+ 250 + 180',
+        vc_last3: 'आख़िरी 3 सुनें',
+        qr_header: 'UPI से स्कैन करके पेमेंट करें',
+        qr_exact_label: 'सटीक लॉक अमाउंट',
+        qr_note: 'अमाउंट पहले से लॉक है। ग्राहक गलत रकम नहीं डाल सकता।',
+        qr_mark_paid: 'UPI से भुगतान पूरा करें ✓',
+        phone_save: 'सेव',
+        phone_rec_title: 'हाल ही में मिटाए बिल (24घं)',
+        phone_rec_sub: 'Clear (C) पर ऑटो-सेव • 1-टैप रिस्टोर',
+        phone_bc_title: 'बारकोड प्राइस लिस्ट',
+        phone_bc_sub: 'कीमत एक बार सेव करें और स्कैन करें',
+        phone_khata_title: 'बिल हिस्ट्री और उधार खाता',
+        phone_khata_sub: 'आज की बिक्री, कैश/UPI और ग्राहक उधार',
+        phone_sales: 'आज की बिक्री',
+        phone_cash: 'कैश',
+        phone_all: 'सभी बिल',
+        phone_khata_btn: 'खाता',
+        tab_calc: 'कैलकुलेटर',
+        tab_recovery: '24घं रिकवरी',
+        tab_barcode: 'बारकोड',
+        tab_ledger: 'खाता',
+        studio_hint: 'टिप: सटीक अमाउंट का QR बनाने के लिए "UPI QR" दबाएँ, या ऑफ़लाइन वॉइस के लिए हरा माइक बटन दबाएँ।',
+        cmp_eyebrow: 'दुकानदार क्यों बदल रहे हैं',
+        cmp_title: 'पुराना कैलकुलेटर बनाम Smart Calc Billing',
+        cmp_old_title: 'पुराना डेस्क कैलकुलेटर',
+        cmp_old_tag: 'पुराना तरीका',
+        cmp_o1: 'गलती से Clear दबने पर पूरा बिल हमेशा के लिए मिट जाता है',
+        cmp_o2: 'प्रिंटेड QR स्टैंडी पर ग्राहक अक्सर गलत अमाउंट डाल देते हैं',
+        cmp_o3: 'ग्राहकों के उधार (खाता) के लिए अलग कागज़ की कॉपी',
+        cmp_o4: 'रोज़ाना कैश बनाम UPI का हिसाब या बारकोड प्राइस लिस्ट नहीं',
+        cmp_new_tag: 'दुकानों के लिए बना',
+        cmp_n1: '1-टैप 24-घंटे रिकवरी से मिटा बिल तुरंत वापस आता है',
+        cmp_n2: 'तुरंत ऑन-स्क्रीन सटीक अमाउंट UPI QR — गलत पेमेंट की झंझट ख़त्म',
+        cmp_n3: 'मुफ़्त पूरा खाता और उधार लेजर + 1-सेकंड बारकोड स्कैन',
+        cmp_n4: 'ऑफ़लाइन वॉइस असिस्टेंट + बिक्री छिपाने का प्राइवेसी बटन',
+        feat_eyebrow: 'व्यस्त काउंटर के लिए बना',
+        feat_title: 'हर ज़रूरी सुविधा, बिना किसी झंझट के',
+        feat_subtitle: 'तेज़, भरोसेमंद और भारतीय दुकानदारों की रोज़मर्रा की बिलिंग के अनुसार तैयार।',
+        f_qr_badge: 'खास फीचर • 100% मुफ़्त',
+        f_qr_title: 'तुरंत ऑन-स्क्रीन सटीक अमाउंट UPI QR',
+        f_qr_desc: 'अपने फ़ोन की स्क्रीन पर ही बिल की सटीक रकम वाला UPI QR दिखाएँ। GPay, PhonePe, Paytm और BHIM पर 2 सेकंड में पेमेंट लें — ग्राहक गलत रकम नहीं डाल सकता।',
+        f_qr_try: 'लाइव डेमो में UPI QR देखें →',
+        badge_free: '100% मुफ़्त',
+        f1_title: '24-घंटे क्लियर रिकवरी',
+        f1_desc: 'गलती से Clear दबने पर अब घबराने की ज़रूरत नहीं। हर क्लियर बिल 24 घंटे सुरक्षित रहता है और 1 टैप में वापस आता है।',
+        f2_title: 'स्टेप-बाय-स्टेप चेक',
+        f2_desc: 'पूरा बिल दोबारा टाइप किए बिना आगे-पीछे हर आइटम चेक करें और कोई भी गलत नंबर तुरंत सुधारें।',
+        f3_title: 'पूरा खाता और उधार लेजर',
+        f3_desc: 'आज की बिक्री, कैश बनाम UPI कलेक्शन और ग्राहकों का उधार हिंदी और अंग्रेज़ी दोनों में ट्रैक करें — हमेशा मुफ़्त।',
+        f4_title: 'बारकोड प्राइस लिस्ट',
+        f4_desc: 'प्रोडक्ट का सेलिंग प्राइस एक बार सेव करें, फिर 1 सेकंड में बारकोड स्कैन करके सीधे बिल में जोड़ें।',
+        f5_title: 'ऑफ़लाइन वॉइस असिस्टेंट',
+        f5_desc: 'टोटल आवाज़ में सुनें और 0.8x से 1.5x स्पीड के साथ बिना इंटरनेट तेज़ हैंड्स-फ़्री बिलिंग करें।',
+        f6_title: 'प्राइवेसी आई टॉगल',
+        f6_desc: 'काउंटर पर ग्राहक के सामने आँख वाले आइकन पर टैप करके अपनी रोज़ाना बिक्री तुरंत छिपाएँ।',
+        safe_eyebrow: 'पूरे भरोसे के साथ डाउनलोड करें',
+        safe_title: '100% सुरक्षित और निजी — दुकानदारों के भरोसे के लिए बना',
+        safe_subtitle: 'कोई ट्रैकिंग नहीं, कोई बैंक पासवर्ड नहीं, और आपका कोई भी डेटा फ़ोन से बाहर नहीं जाता।',
+        s1_t: 'आपकी दुकान का डेटा केवल आपके फ़ोन में रहता है',
+        s1_d: '100% ऑफ़लाइन काम करता है। आपकी बिक्री, बिल और ग्राहक खाता कभी किसी बाहरी सर्वर पर अपलोड नहीं होते।',
+        s2_t: 'कोई लॉगिन, OTP या बैंक डिटेल नहीं चाहिए',
+        s2_d: '5 सेकंड में बिलिंग शुरू करें। कोई मोबाइल रजिस्ट्रेशन या बैंक पासवर्ड नहीं — UPI QR के लिए बस अपनी पब्लिक UPI ID एक बार डालें।',
+        s3_t: 'कोई अनावश्यक परमिशन नहीं',
+        s3_d: 'यह कभी आपके SMS, OTP, कॉन्टैक्ट्स या गैलरी नहीं माँगता। केवल कैमरा (बारकोड के लिए) और माइक (वॉइस के लिए) वैकल्पिक हैं।',
+        s4_t: 'आधिकारिक रूप से साइन्ड और स्वच्छ ऐप',
+        s4_d: 'डेवलपर Aman Sahu द्वारा सीधे तैयार और साइन्ड। 23.2 MB का स्वच्छ Android ऐप, बिना किसी स्पाइवेयर या फुल-स्क्रीन विज्ञापन के।',
+        popup_box_title: 'डायरेक्ट डाउनलोड पर Android सुरक्षा मैसेज क्यों दिखाता है?',
+        popup_box_desc: 'जब भी आप Play Store के बजाय किसी वेबसाइट से सीधे कोई ऐप डाउनलोड करते हैं, तो Android अपने-आप "Install unknown apps" का सामान्य संदेश दिखाता है। यह पूरी तरह सामान्य है — सुरक्षित इंस्टॉल के लिए बस एक बार "Allow" पर टैप करें।',
+        plan_eyebrow: 'सरल और पारदर्शी कीमत',
+        plan_title: 'सभी मुख्य बिलिंग, UPI QR और खाता हमेशा मुफ़्त',
+        plan_free_name: 'हमेशा मुफ़्त',
+        plan_free_desc: 'आपकी दुकान की रोज़ाना बिलिंग, UPI QR और खाता के लिए सब कुछ — पूरी तरह मुफ़्त।',
+        pf_1: 'तेज़ कैलकुलेटर बिलिंग + स्टेप-बाय-स्टेप चेक',
+        pf_2: 'पूरा खाता और ग्राहक उधार लेजर (दैनिक कैश/UPI और उधार ट्रैकिंग)',
+        pf_3: 'तुरंत ऑन-स्क्रीन सटीक अमाउंट UPI QR',
+        pf_4: '24-घंटे गलती क्लियर रिकवरी',
+        pf_5: 'बारकोड प्राइस लिस्ट और क्विक स्कैन',
+        pf_6: '100% ऑफ़लाइन प्राइवेसी • English और हिंदी',
+        plan_free_cta: 'मुफ़्त ऐप डाउनलोड करें',
+        plan_pro_badge: 'वन-टाइम एक्टिवेशन की',
+        plan_pro_tag: 'प्रो की',
+        plan_pro_desc: 'और भी स्वच्छ और तेज़ काउंटर अनुभव के लिए वैकल्पिक पावर-यूज़र अपग्रेड।',
+        pp_1: 'विज्ञापन-मुक्त स्वच्छ वर्कस्पेस',
+        pp_2: 'प्रीमियम कस्टम थीम (ApaperMAN और आने वाली थीम)',
+        pp_3: 'ऑफ़लाइन वॉइस असिस्टेंट स्पीड और वॉइस कंट्रोल',
+        pp_4: 'प्राथमिकता WhatsApp और ईमेल सपोर्ट',
+        pp_5: 'नए शॉप टूल्स का अर्ली एक्सेस',
+        plan_pro_cta: 'Pro Key का अनुरोध करें',
+        stores_eyebrow: 'कहाँ से डाउनलोड करें',
+        stores_title: 'अभी उपलब्ध और जल्द आ रहा है',
+        store_direct: 'डायरेक्ट Android डाउनलोड',
+        badge_live: 'अभी लाइव',
+        store_soon_sub: 'जल्द लॉन्च हो रहा है',
+        badge_soon: 'जल्द आ रहा है',
+        inst_eyebrow: 'सिर्फ़ 10 सेकंड में',
+        inst_title: 'आसान 3-स्टेप इंस्टॉलेशन',
+        inst_1_t: 'डाउनलोड पर टैप करें',
+        inst_1_d: 'अपने Android फ़ोन में Smart Calc Billing सेव करने के लिए किसी भी डाउनलोड बटन पर टैप करें।',
+        inst_2_t: 'इंस्टॉल की अनुमति दें',
+        inst_2_d: 'फ़ोन के डाउनलोड से फ़ाइल खोलें और अनुमति माँगने पर "Allow" पर टैप करें।',
+        inst_3_t: '10 सेकंड में बिलिंग शुरू करें',
+        inst_3_d: 'Install दबाएँ, ऐप खोलें और तुरंत बिल बनाना शुरू करें — किसी लॉगिन की ज़रूरत नहीं।',
+        faq_eyebrow: 'सवाल और जवाब',
+        faq_title: 'अक्सर पूछे जाने वाले सवाल',
+        faq_q1: 'ऑन-स्क्रीन सटीक अमाउंट UPI QR कैसे काम करता है?',
+        faq_a1: 'बस सेटिंग्स में एक बार अपनी पब्लिक UPI ID सेव करें। बिल बनते ही UPI QR दबाएँ — ऐप उस सटीक रकम का QR बना देता है जिसे ग्राहक GPay, PhonePe, Paytm या BHIM से स्कैन करके तुरंत पेमेंट कर सकते हैं।',
+        faq_q2: 'क्या यह बिना इंटरनेट के चलता है?',
+        faq_a2: 'हाँ, 100%। कैलकुलेटर बिलिंग, ऑन-स्क्रीन UPI QR, स्टेप-बाय-स्टेप चेक, 24-घंटे क्लियर रिकवरी, बारकोड स्कैनिंग, ऑफ़लाइन वॉइस असिस्टेंट और पूरा खाता लेजर सब बिना इंटरनेट चलता है।',
+        faq_q3: 'क्या पूरा खाता और ग्राहक उधार लेजर सच में मुफ़्त है?',
+        faq_a3: 'हाँ! पूरा खाता, ग्राहक उधार ट्रैकिंग, रोज़ाना कैश/UPI बिक्री हिसाब, UPI QR, बारकोड प्राइस लिस्ट और 24-घंटे गलती रिकवरी सब हमेशा मुफ़्त प्लान में शामिल हैं।',
+        faq_q4: 'क्या मेरी दुकान का बिक्री डेटा सुरक्षित और निजी है?',
+        faq_a4: 'हाँ। आपके सभी बिल, दैनिक बिक्री, खाता उधार और बारकोड कीमतें केवल आपके फ़ोन में रहती हैं। कोई लॉगिन, OTP या बैंक पासवर्ड कभी नहीं माँगा जाता।',
+        sup_eyebrow: 'संपर्क और सपोर्ट',
+        sup_title: 'मदद चाहिए या कोई सुझाव है?',
+        sup_desc: 'इंस्टॉलेशन मदद, Pro Key अनुरोध या अपनी दुकान के लिए किसी नए फीचर के लिए सीधे संपर्क करें।',
+        copy_email: 'ईमेल कॉपी करें',
+        sup_channels: 'कम्युनिटी और डेमो चैनल्स',
+        ch_wa: 'WhatsApp सपोर्ट',
+        ch_yt: 'YouTube डेमो',
+        ch_ig: 'Instagram रील्स',
+        footer_built: 'भारतीय दुकानदारों के लिए Aman Sahu द्वारा निर्मित',
+        footer_privacy: 'प्राइवेसी पॉलिसी',
+        sticky_sub: 'v1.0.0 • 23.2 MB • मुफ़्त',
+        pro_modal_title: 'Pro Activation Key का अनुरोध करें',
+        pro_modal_desc: 'विज्ञापन-मुक्त वर्कस्पेस, प्रीमियम कस्टम थीम (ApaperMAN और आने वाली थीम), ऑफ़लाइन वॉइस असिस्टेंट स्पीड कंट्रोल, प्राथमिकता सपोर्ट और अर्ली एक्सेस के लिए Aman Sahu को ईमेल भेजें:',
+        pro_modal_email_label: 'डायरेक्ट सपोर्ट ईमेल',
+        pro_modal_btn: 'ईमेल ऐप खोलकर Key माँगें',
+        priv_1: '1. 100% आपके फ़ोन में सुरक्षित: आपके सभी बिल, दैनिक बिक्री, उधार खाता और बारकोड प्राइस लिस्ट केवल आपके Android फ़ोन में सुरक्षित रहते हैं।',
+        priv_2: '2. कोई अनावश्यक परमिशन नहीं: हम कभी SMS, OTP, कॉन्टैक्ट्स या गैलरी नहीं माँगते। कैमरा और माइक केवल बारकोड और वॉइस के लिए वैकल्पिक हैं।',
+        priv_3: '3. शून्य डेटा शेयरिंग: हम कभी भी आपका व्यक्तिगत या दुकान का डेटा एकत्र या साझा नहीं करते।',
+        btn_close: 'बंद करें',
+        toast_email: 'gmail.amansahu@gmail.com कॉपी हो गया ✓',
+        toast_soon_channel: 'चैनल लिंक जल्द आ रहा है ✓',
+        toast_restored: 'मिटाया गया बिल वापस आ गया ✓',
+        toast_saved_24h: '24घं रिकवरी में सेव हो गया ✓',
+        toast_bc_saved: 'बारकोड कीमत सेव हो गई ✓',
+        toast_bc_err: 'बारकोड और कीमत डालें',
+        toast_enter_first: 'पहले आइटम डालें',
+      },
+    };
+
+    function t(key) {
+      return (i18n[currentLang] && i18n[currentLang][key]) || i18n.en[key] || key;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'hi' ? 'hi' : 'en';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+
+      const enBtn = document.getElementById('lang-en');
+      const hiBtn = document.getElementById('lang-hi');
+      if (currentLang === 'hi') {
+        hiBtn.className = 'px-3 py-1 rounded-full bg-emerald-500 text-canvas transition-all cursor-pointer min-h-[32px]';
+        enBtn.className = 'px-3 py-1 rounded-full text-bodytxt hover:text-white transition-all cursor-pointer min-h-[32px]';
+      } else {
+        enBtn.className = 'px-3 py-1 rounded-full bg-emerald-500 text-canvas transition-all cursor-pointer min-h-[32px]';
+        hiBtn.className = 'px-3 py-1 rounded-full text-bodytxt hover:text-white transition-all cursor-pointer min-h-[32px]';
+      }
+      try { localStorage.setItem('scb_lang', currentLang); } catch (e) {}
+    }
+
+    // -----------------------------------------------------------------------
+    // SCROLL PROGRESS BAR, REVEAL & MOBILE STICKY BAR
+    // -----------------------------------------------------------------------
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+    }, { passive: true });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+
+    const stickyBar = document.getElementById('mobile-sticky-bar');
+    let heroVisible = true;
+    let footerVisible = false;
+    function updateStickyBar() {
+      if (!heroVisible && !footerVisible) stickyBar.classList.remove('translate-y-full');
+      else stickyBar.classList.add('translate-y-full');
+    }
+    new IntersectionObserver((entries) => {
+      heroVisible = entries[0].isIntersecting;
+      updateStickyBar();
+    }, { threshold: 0.1 }).observe(document.getElementById('hero-section'));
+
+    new IntersectionObserver((entries) => {
+      footerVisible = entries[0].isIntersecting;
+      updateStickyBar();
+    }, { threshold: 0.1 }).observe(document.getElementById('site-footer'));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // -----------------------------------------------------------------------
+    // PHONE THEME SWITCHER (SINGLE-LINE PILL)
+    // -----------------------------------------------------------------------
+    function setPhoneTheme(theme) {
+      const vp = document.getElementById('phone-viewport');
+      const btnA = document.getElementById('btn-theme-amanaura');
+      const btnP = document.getElementById('btn-theme-apaperman');
+
+      if (theme === 'apaperman') {
+        vp.classList.remove('theme-amanaura');
+        vp.classList.add('theme-apaperman');
+        btnP.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap shrink-0';
+        btnA.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface2 border border-white/10 text-bodytxt hover:text-white text-xs font-bold cursor-pointer transition-all whitespace-nowrap shrink-0';
+        showPhoneToast('ApaperMAN Theme');
+      } else {
+        vp.classList.remove('theme-apaperman');
+        vp.classList.add('theme-amanaura');
+        btnA.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap shrink-0';
+        btnP.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surface2 border border-white/10 text-bodytxt hover:text-white text-xs font-bold cursor-pointer transition-all whitespace-nowrap shrink-0';
+        showPhoneToast('Amanaura Sage Theme');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // INSTANT ON-SCREEN UPI QR OVERLAY (EXACT AMOUNT OR REMAINING DUE)
+    // -----------------------------------------------------------------------
+    function getParsedPaidAmount() {
+      const raw = (document.getElementById('paid-input').value || '').trim();
+      if (!raw) return 0;
+      const parts = raw.split('+').map((p) => parseFloat(p.trim())).filter((n) => !isNaN(n));
+      return parts.reduce((a, b) => a + b, 0);
+    }
+
+    function openUpiQrOverlay() {
+      const total = evaluateTokens();
+      if (total <= 0) {
+        showPhoneToast(t('toast_enter_first'));
+        return;
+      }
+      const paid = getParsedPaidAmount();
+      const qrAmount = paid > 0 && paid < total ? Math.round((total - paid) * 100) / 100 : total;
+      const labelEl = document.getElementById('qr-amount-label');
+      if (paid > 0 && paid < total) {
+        labelEl.textContent = currentLang === 'hi' ? 'बाकी बची हुई रकम (UPI)' : 'Remaining Due (Locked)';
+      } else {
+        labelEl.textContent = t('qr_exact_label');
+      }
+      document.getElementById('qr-live-amount').textContent = '₹ ' + formatINR(qrAmount);
+      document.getElementById('voice-overlay').classList.add('hidden');
+      document.getElementById('upi-qr-overlay').classList.remove('hidden');
+    }
+
+    function closeUpiQrOverlay() {
+      document.getElementById('upi-qr-overlay').classList.add('hidden');
+    }
+
+    function markPaidViaUpi() {
+      const total = evaluateTokens();
+      if (total <= 0) {
+        closeUpiQrOverlay();
+        return;
+      }
+      const paid = getParsedPaidAmount();
+      const upiAmt = paid > 0 && paid < total ? Math.round((total - paid) * 100) / 100 : total;
+      billCounter++;
+      bills.unshift({
+        id: billCounter,
+        name: 'UPI Quick Sale',
+        total: upiAmt,
+        mode: 'UPI',
+        time: 'Just now',
+        status: 'paid',
+      });
+      dailySales += upiAmt;
+      upiCollected += upiAmt;
+      if (!privacyMasked) document.getElementById('daily-sales-display').textContent = '↗ ₹ ' + formatINR(dailySales);
+      closeUpiQrOverlay();
+      showPhoneToast(`UPI Paid ₹${formatINR(upiAmt)} ✓`);
+      tokens = [];
+      stepIndex = -1;
+      document.getElementById('paid-input').value = '';
+      renderCalc();
+      renderLedger();
+    }
+
+    // -----------------------------------------------------------------------
+    // INTERACTIVE OFFLINE VOICE ASSISTANT
+    // -----------------------------------------------------------------------
+    const voiceSpeeds = [0.8, 1.0, 1.2, 1.5];
+    let voiceSpeedIdx = 1;
+
+    function toggleVoiceOverlay(forceState) {
+      const overlay = document.getElementById('voice-overlay');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : overlay.classList.contains('hidden');
+      if (shouldShow) {
+        switchPhoneTab('calc');
+        closeUpiQrOverlay();
+        overlay.classList.remove('hidden');
+      } else {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function cycleVoiceSpeed() {
+      voiceSpeedIdx = (voiceSpeedIdx + 1) % voiceSpeeds.length;
+      document.getElementById('voice-speed-btn').textContent = voiceSpeeds[voiceSpeedIdx] + 'x';
+    }
+
+    function speakTextSafe(text) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.rate = voiceSpeeds[voiceSpeedIdx];
+          utter.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+    }
+
+    function runVoiceCommand(cmd) {
+      const statusEl = document.getElementById('voice-status-text');
+      const speed = voiceSpeeds[voiceSpeedIdx] + 'x';
+
+      if (cmd === 'total') {
+        const total = evaluateTokens();
+        statusEl.textContent = currentLang === 'hi'
+          ? `कुल बिल ₹ ${formatINR(total)} (${speed})`
+          : `Speaking total: ₹ ${formatINR(total)} (${speed})`;
+        speakTextSafe(currentLang === 'hi' ? `कुल बिल ${total} रुपये` : `Current total is ${total} rupees`);
+        showPhoneToast(`🔊 ₹ ${formatINR(total)}`);
+      } else if (cmd === 'add') {
+        if (!tokens.length) tokens.push({ op: '', val: '250' });
+        else tokens.push({ op: '+', val: '250' });
+        tokens.push({ op: '+', val: '180' });
+        stepIndex = -1;
+        renderCalc();
+        statusEl.textContent = currentLang === 'hi'
+          ? `जोड़ा गया: +250 +180 (${speed}) ✓`
+          : `Added: +250 +180 (${speed}) ✓`;
+        speakTextSafe(currentLang === 'hi' ? `250 और 180 जोड़े गए` : `Added 250 plus 180`);
+        showPhoneToast('Voice added +250 +180 ✓');
+      } else if (cmd === 'last3') {
+        const lastThree = tokens.slice(-3).map((x) => x.val).filter(Boolean).join(', ');
+        statusEl.textContent = lastThree
+          ? (currentLang === 'hi' ? `आख़िरी 3: ${lastThree}` : `Last 3 items: ${lastThree}`)
+          : t('toast_enter_first');
+        if (lastThree) speakTextSafe(lastThree);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // INTERACTIVE PHONE CALCULATOR, RECOVERY, BARCODE & KHATA
+    // -----------------------------------------------------------------------
+    function formatINR(num) {
+      return (Number(num) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    let dailySales = 17159;
+    let cashCollected = 17159;
+    let upiCollected = 0;
+    let privacyMasked = false;
+    const payModes = ['Cash', 'UPI'];
+    let payModeIdx = 0;
+
+    let tokens = [
+      { op: '', val: '965' },
+      { op: '+', val: '236' },
+      { op: '+', val: '89' },
+      { op: '+', val: '562' },
+      { op: '+', val: '312' },
+      { op: '+', val: '52' },
+      { op: '+', val: '66' },
+      { op: '+', val: '80' },
+      { op: '+', val: '88' },
+    ];
+    let stepIndex = -1;
+
+    let clearedBills = [
+      { id: 1, total: 2450, items: 9, time: 'Cleared just now • 23h left', tokens: JSON.parse(JSON.stringify(tokens)) },
+      { id: 2, total: 164, items: 3, time: 'Cleared 9m ago • 23h left', tokens: [{ op: '', val: '80' }, { op: '+', val: '44' }, { op: '+', val: '40' }] },
+      { id: 3, total: 4756, items: 11, time: 'Cleared 27m ago • 23h left', tokens: [{ op: '', val: '2500' }, { op: '+', val: '1256' }, { op: '+', val: '1000' }] },
+    ];
+
+    let barcodes = [
+      { code: '8904053503605', price: 10 },
+      { code: '8901058851429', price: 45 },
+    ];
+
+    let ledgerFilter = 'all';
+    let billCounter = 109;
+    let bills = [
+      { id: 109, name: 'Quick Sale', total: 17159, mode: 'Cash', time: 'Today • 11:22 AM', status: 'paid' },
+      { id: 108, name: 'क्विक बिक्री', total: 240, mode: 'Cash', time: 'Yesterday • 06:33 PM', status: 'paid' },
+      { id: 107, name: 'क्विक बिक्री', total: 536, mode: 'Cash', time: 'Yesterday • 06:19 PM', status: 'paid' },
+      { id: 106, name: 'Ramesh Kirana (Khata)', total: 1001, mode: 'Due', time: '2 days ago • 04:15 PM', status: 'due' },
+    ];
+
+    let phoneToastTimer = null;
+    function showPhoneToast(msg) {
+      const el = document.getElementById('phone-toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(phoneToastTimer);
+      phoneToastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    let siteToastTimer = null;
+    function showSiteToast(msg) {
+      const el = document.getElementById('site-toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(siteToastTimer);
+      siteToastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function updateRecoveryBadge() {
+      document.getElementById('top-recovery-badge').textContent = clearedBills.length;
+    }
+
+    function switchPhoneTab(tab) {
+      ['calc', 'recovery', 'barcode', 'ledger'].forEach((tKey) => {
+        document.getElementById('phone-tab-' + tKey).classList.add('hidden');
+        document.getElementById('tab-btn-' + tKey).className = 'py-2.5 px-1 rounded-xl text-bodytxt hover:text-white transition-all cursor-pointer min-h-[40px]';
+      });
+      document.getElementById('phone-tab-' + tab).classList.remove('hidden');
+      document.getElementById('tab-btn-' + tab).className = 'py-2.5 px-1 rounded-xl bg-emerald-500 text-canvas transition-all cursor-pointer min-h-[40px]';
+
+      if (tab !== 'calc') {
+        document.getElementById('voice-overlay').classList.add('hidden');
+        closeUpiQrOverlay();
+      }
+      if (tab === 'recovery') renderRecoveryList();
+      if (tab === 'barcode') renderBarcodeList();
+      if (tab === 'ledger') renderLedger();
+    }
+
+    function togglePrivacySales() {
+      privacyMasked = !privacyMasked;
+      document.getElementById('daily-sales-display').textContent = privacyMasked ? '↗ ₹ •••••' : '↗ ₹ ' + formatINR(dailySales);
+    }
+
+    function evaluateTokens() {
+      if (!tokens.length) return 0;
+      let acc = parseFloat(tokens[0].val) || 0;
+      for (let i = 1; i < tokens.length; i++) {
+        const v = parseFloat(tokens[i].val) || 0;
+        const op = tokens[i].op;
+        if (op === '+') acc += v;
+        else if (op === '-') acc -= v;
+        else if (op === '*') acc *= v;
+        else if (op === '/' && v !== 0) acc /= v;
+      }
+      return Math.round(acc * 100) / 100;
+    }
+
+    function renderCalc() {
+      const exprEl = document.getElementById('calc-expression');
+      const totalEl = document.getElementById('calc-total');
+      const countEl = document.getElementById('item-count-box');
+
+      if (!tokens.length) {
+        exprEl.innerHTML = '<span class="opacity-45">0</span>';
+        totalEl.textContent = '₹ 0';
+        countEl.textContent = '0 items';
+        return;
+      }
+
+      const opMap = { '+': '+', '-': '−', '*': '×', '/': '÷', '': '' };
+      exprEl.innerHTML = tokens
+        .map((tk, idx) => {
+          const sym = opMap[tk.op] ? opMap[tk.op] + ' ' : '';
+          const cls = idx === stepIndex ? 'step-highlight inline-block mx-0.5' : 'inline-block mx-0.5';
+          return `<span class="${cls}">${sym}${tk.val || ''}</span>`;
+        })
+        .join(' ');
+
+      totalEl.textContent = '₹ ' + formatINR(evaluateTokens());
+      countEl.textContent = stepIndex >= 0 ? `${stepIndex + 1}/${tokens.length}` : `${tokens.length} items`;
+    }
+
+    function stepCheck(dir) {
+      if (!tokens.length) return;
+      stepIndex = stepIndex === -1 ? (dir > 0 ? 0 : tokens.length - 1) : (stepIndex + dir + tokens.length) % tokens.length;
+      renderCalc();
+    }
+
+    function pressDigit(d) {
+      stepIndex = -1;
+      if (!tokens.length) tokens.push({ op: '', val: d === '.' ? '0.' : d });
+      else {
+        const last = tokens[tokens.length - 1];
+        if (d === '.' && last.val.includes('.')) return;
+        last.val = last.val === '0' && d !== '.' ? d : last.val + d;
+      }
+      renderCalc();
+    }
+
+    function pressOp(op) {
+      stepIndex = -1;
+      if (!tokens.length) return;
+      const last = tokens[tokens.length - 1];
+      if (!last.val) last.op = op;
+      else tokens.push({ op, val: '' });
+      renderCalc();
+    }
+
+    function backspaceCalc() {
+      stepIndex = -1;
+      if (!tokens.length) return;
+      const last = tokens[tokens.length - 1];
+      if (last.val.length > 0) last.val = last.val.slice(0, -1);
+      else tokens.pop();
+      if (tokens.length === 1 && !tokens[0].val) tokens = [];
+      renderCalc();
+    }
+
+    function applyPercent() {
+      stepIndex = -1;
+      if (!tokens.length) return;
+      const last = tokens[tokens.length - 1];
+      last.val = String(Math.round(((parseFloat(last.val) || 0) / 100) * 100) / 100);
+      renderCalc();
+    }
+
+    function pressEquals() {
+      stepIndex = -1;
+      const total = evaluateTokens();
+      if (total > 0) showPhoneToast('Total: ₹ ' + formatINR(total));
+      renderCalc();
+    }
+
+    function handlePaidSplitMath() {
+      const val = document.getElementById('paid-input').value;
+      if (val.includes('+')) {
+        const sum = getParsedPaidAmount();
+        if (sum > 0) showPhoneToast('Paid: ₹ ' + formatINR(sum));
+      }
+    }
+
+    function clearBill() {
+      const total = evaluateTokens();
+      if (tokens.length && total > 0) {
+        clearedBills.unshift({
+          id: Date.now(),
+          total,
+          items: tokens.length,
+          time: 'Cleared just now • 24h left',
+          tokens: JSON.parse(JSON.stringify(tokens)),
+        });
+        updateRecoveryBadge();
+        showPhoneToast(t('toast_saved_24h'));
+      }
+      tokens = [];
+      stepIndex = -1;
+      document.getElementById('paid-input').value = '';
+      renderCalc();
+    }
+
+    function cyclePayMode() {
+      payModeIdx = (payModeIdx + 1) % payModes.length;
+      document.getElementById('pay-mode-btn').textContent = payModes[payModeIdx] + ' ▾';
+      if (payModes[payModeIdx] === 'UPI') {
+        showPhoneToast('UPI mode — tap UPI QR');
+      }
+    }
+
+    function saveCurrentBill() {
+      const total = evaluateTokens();
+      if (total <= 0) { showPhoneToast(t('toast_enter_first')); return; }
+      const mode = payModes[payModeIdx];
+      billCounter++;
+      bills.unshift({
+        id: billCounter,
+        name: mode === 'UPI' ? 'UPI Quick Sale' : 'Quick Sale',
+        total,
+        mode,
+        time: 'Just now',
+        status: 'paid',
+      });
+      dailySales += total;
+      if (mode === 'Cash') cashCollected += total;
+      if (mode === 'UPI') upiCollected += total;
+      if (!privacyMasked) document.getElementById('daily-sales-display').textContent = '↗ ₹ ' + formatINR(dailySales);
+      showPhoneToast(`Bill #${billCounter} saved (${mode}) ✓`);
+      tokens = [];
+      stepIndex = -1;
+      document.getElementById('paid-input').value = '';
+      renderCalc();
+    }
+
+    function quickScanAdd() {
+      const item = barcodes[0] || { code: '8904053503605', price: 10 };
+      if (!tokens.length) tokens.push({ op: '', val: String(item.price) });
+      else tokens.push({ op: '+', val: String(item.price) });
+      stepIndex = -1;
+      renderCalc();
+      showPhoneToast(`Scanned ₹${item.price} ✓`);
+    }
+
+    function renderRecoveryList() {
+      document.getElementById('recovery-list').innerHTML = clearedBills
+        .map((b) => `
+          <div class="phone-card rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-sm font-extrabold text-emerald-700 tabular-nums">₹ ${formatINR(b.total)}</span>
+                <span class="text-[11px] font-semibold phone-subtext">${b.items} items</span>
+              </div>
+              <p class="text-[10px] phone-subtext mt-0.5">${b.time}</p>
+            </div>
+            <button type="button" onclick="restoreClearedBill(${b.id})" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold cursor-pointer shrink-0">
+              ↺ Restore
+            </button>
+          </div>`)
+        .join('');
+    }
+
+    function restoreClearedBill(id) {
+      const found = clearedBills.find((b) => b.id === id);
+      if (!found) return;
+      tokens = JSON.parse(JSON.stringify(found.tokens));
+      stepIndex = -1;
+      switchPhoneTab('calc');
+      renderCalc();
+      showPhoneToast(t('toast_restored'));
+    }
+
+    function fillRandomBarcode() {
+      document.getElementById('bc-code-input').value = '890' + Math.floor(1000000000 + Math.random() * 9000000000);
+      document.getElementById('bc-price-input').focus();
+    }
+
+    function addBarcodeItem() {
+      const codeEl = document.getElementById('bc-code-input');
+      const priceEl = document.getElementById('bc-price-input');
+      const code = codeEl.value.trim();
+      const price = parseFloat(priceEl.value);
+      if (!code || isNaN(price) || price <= 0) { showPhoneToast(t('toast_bc_err')); return; }
+      barcodes.unshift({ code, price });
+      codeEl.value = '';
+      priceEl.value = '';
+      renderBarcodeList();
+      showPhoneToast(t('toast_bc_saved'));
+    }
+
+    function renderBarcodeList() {
+      document.getElementById('barcode-list').innerHTML = barcodes
+        .map((b) => `
+          <div class="phone-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold tabular-nums">${b.code}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-600/15 text-xs font-extrabold text-emerald-800 tabular-nums">₹ ${formatINR(b.price)}</span>
+          </div>`)
+        .join('');
+    }
+
+    function setLedgerFilter(f) {
+      ledgerFilter = f;
+      ['all', 'khata', 'due'].forEach((k) => {
+        const btn = document.getElementById('lf-' + k);
+        if (k === f) btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white cursor-pointer';
+        else if (k === 'due') btn.className = 'px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-600/40 text-rose-700 cursor-pointer tabular-nums';
+        else btn.className = 'phone-card px-2.5 py-1 rounded-lg cursor-pointer';
+      });
+      renderLedger();
+    }
+
+    function renderLedger() {
+      document.getElementById('ledger-sales').textContent = '₹ ' + formatINR(dailySales);
+      document.getElementById('ledger-cash').textContent = '₹ ' + formatINR(cashCollected);
+      document.getElementById('ledger-upi').textContent = '₹ ' + formatINR(upiCollected);
+
+      const q = (document.getElementById('ledger-search').value || '').toLowerCase();
+      let filtered = bills.filter((b) => b.name.toLowerCase().includes(q) || String(b.id).includes(q));
+      if (ledgerFilter === 'due') filtered = filtered.filter((b) => b.status === 'due');
+      if (ledgerFilter === 'khata') filtered = filtered.filter((b) => b.name.toLowerCase().includes('khata'));
+
+      document.getElementById('ledger-list').innerHTML = filtered
+        .map((b) => `
+          <div class="phone-card rounded-2xl p-2.5 space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded-md bg-emerald-600/15 text-emerald-800 text-[10px] font-bold">Bill #${b.id}</span>
+                <span class="text-xs font-bold">${b.name}</span>
+              </div>
+              <div class="text-right tabular-nums">
+                <span class="block text-xs font-extrabold">₹${formatINR(b.total)}</span>
+                <span class="block text-[10px] font-bold ${b.status === 'due' ? 'text-rose-600' : 'text-emerald-700'}">
+                  ${b.status === 'due' ? 'Due' : 'Paid ✓'}
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] phone-subtext">
+              <span class="font-semibold">${b.mode}</span>
+              <span>${b.time}</span>
+            </div>
+          </div>`)
+        .join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // COPY EMAIL, FAQ ACCORDION & MODALS
+    // -----------------------------------------------------------------------
+    function copySupportEmail() {
+      const input = document.createElement('input');
+      input.value = 'gmail.amansahu@gmail.com';
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showSiteToast(t('toast_email'));
+      } catch (e) {}
+      document.body.removeChild(input);
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const ans = item.querySelector('.faq-answer');
+      ans.classList.toggle('hidden');
+      item.querySelector('.faq-icon').style.transform = ans.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'pro-modal') closeModal('pro-modal');
+      if (e.target.id === 'privacy-modal') closeModal('privacy-modal');
+    });
+
+    // Initialize saved language & phone demo
+    const savedLang = (() => { try { return localStorage.getItem('scb_lang') || 'en'; } catch (e) { return 'en'; } })();
+    setLanguage(savedLang);
+    updateRecoveryBadge();
+    renderCalc();
+    renderRecoveryList();
+    renderBarcodeList();
+    renderLedger();
+  </script>
+</body>
+</html>
