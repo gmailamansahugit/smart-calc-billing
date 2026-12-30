@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" class="scroll-smooth">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-839WGBK923"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-839WGBK923');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Calc Billing — Offline Shop Calculator, Khata &amp; UPI QR Billing</title>
@@ -2415,6 +2423,12 @@
     let isCompareExpanded = false;
 
     function openDownloadHelper() {
+      if (typeof gtag === 'function') {
+        gtag('event', 'apk_download_click', {
+          file_name: 'SmartCalcBilling.apk',
+          app_version: 'v1.0.0'
+        });
+      }
       openModal('download-helper-modal');
     }
 
