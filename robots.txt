@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gmailamansahugit.github.io/smart-calc-billing/sitemap.xml
