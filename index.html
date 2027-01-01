@@ -35,12 +35,10 @@
   <meta name="twitter:description" content="Fast offline kirana &amp; dukaan calculator app: 24h Bill Recovery, Exact-Amount UPI QR, Free Khata &amp; Udhaar Book, Barcode Scanner &amp; Offline Voice Assistant." />
   <meta name="twitter:image" content="https://gmailamansahugit.github.io/smart-calc-billing/og-banner.png" />
 
-  <!-- App Favicons (96x96 PNG for Google Search + SVG Fallback) -->
-  <link rel="icon" type="image/png" sizes="96x96" href="https://gmailamansahugit.github.io/smart-calc-billing/favicon.png" />
+  <!-- App Favicons (Real App Icon — 192x192 PNG for Google Search & Browsers) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="https://gmailamansahugit.github.io/smart-calc-billing/favicon.png" />
   <link rel="shortcut icon" href="https://gmailamansahugit.github.io/smart-calc-billing/favicon.png" />
-  <link rel="apple-touch-icon" href="https://gmailamansahugit.github.io/smart-calc-billing/favicon.png" />
-  <!-- Exact Light-Squircle App Logo SVG Fallback -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='4' y='4' width='112' height='112' rx='28' fill='%23FFFFFF' stroke='%23CBE7D8' stroke-width='4'/%3E%3Crect x='18' y='16' width='84' height='30' rx='10' fill='%23EEF4F1' stroke='%23D4E4DC' stroke-width='1.5'/%3E%3Crect x='25' y='23' width='14' height='14' rx='2' fill='none' stroke='%231E293B' stroke-width='2'/%3E%3Crect x='28' y='26' width='3' height='3' fill='%231E293B'/%3E%3Crect x='33' y='31' width='3' height='3' fill='%231E293B'/%3E%3Ctext x='60' y='38' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='21' fill='%23059669'%3E%E2%82%B9%3C/text%3E%3Cg stroke='%231E293B' stroke-width='2'%3E%3Cline x1='80' y1='23' x2='80' y2='37'/%3E%3Cline x1='84' y1='23' x2='84' y2='37'/%3E%3Cline x1='88' y1='23' x2='88' y2='37'/%3E%3Cline x1='92' y1='23' x2='92' y2='37'/%3E%3C/g%3E%3Cline x1='77' y1='30' x2='95' y2='30' stroke='%23EF4444' stroke-width='2'/%3E%3Crect x='18' y='54' width='38' height='22' rx='7' fill='%231E3A4C'/%3E%3Crect x='31' y='63.5' width='12' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='64' y='54' width='38' height='22' rx='7' fill='%23F97316'/%3E%3Crect x='77' y='63.5' width='12' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='81.5' y='59' width='3' height='12' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='18' y='83' width='38' height='22' rx='7' fill='%231E3A4C'/%3E%3Cpath d='M33 90 L41 98 M41 90 L33 98' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='64' y='83' width='38' height='22' rx='7' fill='%2310B981'/%3E%3Crect x='77' y='90.5' width='12' height='2.8' rx='1.4' fill='%23FFFFFF'/%3E%3Crect x='77' y='95.5' width='12' height='2.8' rx='1.4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="192x192" href="https://gmailamansahugit.github.io/smart-calc-billing/favicon.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -419,40 +417,9 @@
   <header class="sticky top-0 z-40 surface-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-2">
-        <!-- Brand Logo (Always Light Squircle in Both Themes) -->
+        <!-- Brand Logo (Real App Icon) -->
         <a href="#" class="flex items-center gap-2.5 shrink-0">
-          <div class="w-10 h-10 rounded-xl shrink-0 shadow-sm" aria-hidden="true">
-            <svg viewBox="0 0 120 120" class="w-full h-full">
-              <rect x="3" y="3" width="114" height="114" rx="28" fill="#FFFFFF" stroke="#CBE7D8" stroke-width="4" />
-              <rect x="17" y="15" width="86" height="31" rx="10" fill="#EEF4F1" stroke="#D4E4DC" stroke-width="1.5" />
-              <!-- Mini UPI QR -->
-              <rect x="24" y="22" width="15" height="15" rx="2" fill="none" stroke="#1E293B" stroke-width="2" />
-              <rect x="27" y="25" width="3.5" height="3.5" fill="#1E293B" />
-              <rect x="32.5" y="30.5" width="3.5" height="3.5" fill="#1E293B" />
-              <rect x="32.5" y="25" width="3" height="3" fill="#1E293B" />
-              <!-- Green Rupee -->
-              <text x="60" y="38.5" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="22" fill="#059669">₹</text>
-              <!-- Barcode + Red Laser -->
-              <g stroke="#1E293B" stroke-width="2">
-                <line x1="80" y1="22" x2="80" y2="37" />
-                <line x1="84" y1="22" x2="84" y2="37" />
-                <line x1="88" y1="22" x2="88" y2="37" />
-                <line x1="92" y1="22" x2="92" y2="37" />
-              </g>
-              <line x1="76" y1="29.5" x2="96" y2="29.5" stroke="#EF4444" stroke-width="2" />
-              <!-- 2x2 Tactile Buttons -->
-              <rect x="17" y="54" width="39" height="23" rx="7" fill="#1E3A4C" />
-              <rect x="30.5" y="64" width="12" height="3" rx="1.5" fill="#FFFFFF" />
-              <rect x="64" y="54" width="39" height="23" rx="7" fill="#F97316" />
-              <rect x="77.5" y="64" width="12" height="3" rx="1.5" fill="#FFFFFF" />
-              <rect x="82" y="59.5" width="3" height="12" rx="1.5" fill="#FFFFFF" />
-              <rect x="17" y="84" width="39" height="23" rx="7" fill="#1E3A4C" />
-              <path d="M32.5 91.5 L40.5 99.5 M40.5 91.5 L32.5 99.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
-              <rect x="64" y="84" width="39" height="23" rx="7" fill="#10B981" />
-              <rect x="77.5" y="92" width="12" height="2.8" rx="1.4" fill="#FFFFFF" />
-              <rect x="77.5" y="97" width="12" height="2.8" rx="1.4" fill="#FFFFFF" />
-            </svg>
-          </div>
+          <img src="favicon.png" alt="Smart Calc Billing logo" width="40" height="40" class="w-10 h-10 rounded-xl shrink-0 shadow-sm object-contain" />
           <div class="leading-tight">
             <span class="block text-sm sm:text-base font-extrabold tracking-tight text-main">Smart Calc Billing</span>
             <span class="block text-[11px] font-semibold text-emerald-600" data-i18n="nav_sub">Offline Shop Billing</span>
